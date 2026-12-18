@@ -216,6 +216,22 @@ class PortfolioApp {
     getUpdates() {
         const recentUpdates = [
             {
+                title: "Reviewer - WWW 2027",
+                description: "Served as Reviewer for The ACM Web Conference (WWW) 2027",
+                date: "2026-12-18",
+                type: "service",
+                link: "roles.html",
+                icon: "🤝"
+            },
+            {
+                title: "Attended: CODS 2026",
+                description: "Attended the ACM IKDD International Conference on Data Science (CODS) 2026 at Dhirubhai Ambani University, Gandhinagar, India",
+                date: "2026-12-13",
+                type: "event",
+                link: "cv.html",
+                icon: "📊"
+            },
+            {
                 title: "Attended: LoG 2026",
                 description: "Attended the Learning on Graphs Conference (LoG) 2026 at Northeastern University, Boston, USA",
                 date: "2026-11-20",
