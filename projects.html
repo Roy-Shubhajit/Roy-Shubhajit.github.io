@@ -4,51 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Projects - Shubhajit Roy</title>
-    <meta name="description" content="Research projects by Shubhajit Roy involving Graph Neural Networks, weather prediction, and knowledge graph construction.">
+    <meta name="description" content="Research projects and open-source software by Shubhajit Roy: Graph Neural Networks, higher-order structure discovery, weather prediction, and more.">
+    <link rel="canonical" href="https://roy-shubhajit.github.io/projects.html">
     <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Shubhajit Roy">
     <meta property="og:title" content="Projects - Shubhajit Roy">
-    <meta property="og:description" content="Research projects by Shubhajit Roy involving Graph Neural Networks, weather prediction, and knowledge graph construction.">
+    <meta property="og:description" content="Research projects and open-source software by Shubhajit Roy: Graph Neural Networks, higher-order structure discovery, weather prediction, and more.">
     <meta property="og:url" content="https://roy-shubhajit.github.io/projects.html">
-    <meta property="og:image" content="https://roy-shubhajit.github.io/images/profile-photo.jpg">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://roy-shubhajit.github.io/images/social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Shubhajit Roy, PhD student working on Graph Neural Networks at IIT Gandhinagar">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@RoyShubhajit">
 
-    <link rel="icon" href='data:image/svg+xml,<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><line x1="150" y1="90" x2="260" y2="140" stroke="black" stroke-width="10"/><line x1="150" y1="90" x2="80" y2="290" stroke="black" stroke-width="10"/><line x1="260" y1="140" x2="430" y2="120" stroke="black" stroke-width="10"/><line x1="260" y1="140" x2="220" y2="250" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="80" y2="290" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="430" y2="120" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="380" y2="420" stroke="black" stroke-width="10"/><line x1="80" y1="290" x2="380" y2="420" stroke="black" stroke-width="10"/><line x1="430" y1="120" x2="380" y2="420" stroke="black" stroke-width="10"/><circle cx="150" cy="90" r="50" fill="%237bc5c5" stroke="black" stroke-width="10"/><circle cx="260" cy="140" r="50" fill="%23f8cd4e" stroke="black" stroke-width="10"/><circle cx="220" cy="250" r="50" fill="%23f8cd4e" stroke="black" stroke-width="10"/><circle cx="80" cy="290" r="50" fill="%237bc5c5" stroke="black" stroke-width="10"/><circle cx="430" cy="120" r="50" fill="%23ed7d7d" stroke="black" stroke-width="10"/><circle cx="380" cy="420" r="50" fill="%23ed7d7d" stroke="black" stroke-width="10"/></svg>'>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-    <!-- Theme Detection Script - Prevents FOUC/Flash -->
+    <!-- Applies the saved or system theme before first paint, so pages never flash -->
     <script>
     document.documentElement.classList.add('js');
     (function() {
-        const storedTheme = localStorage.getItem('theme');
-        const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const shouldUseDark = storedTheme === 'dark' || (!storedTheme && systemPrefersDark);
-
-        if (shouldUseDark) {
+        let theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme === 'dark' || (!theme && systemDark)) {
             document.documentElement.classList.add('dark-mode');
         }
     })();
     </script>
 
-    <link rel="stylesheet" href="style.css?v=12">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="header">
-        <nav class="nav">
+        <nav class="nav" aria-label="Main">
             <div class="logo">
                 <a href="index.html">Shubhajit Roy</a>
             </div>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="publications.html">Publications</a></li>
-                <li><a href="projects.html" class="active">Projects</a></li>
+                <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
                 <li><a href="roles.html">Roles</a></li>
-                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="photos.html">Photos</a></li>
                 <li><a href="cv.html">CV</a></li>
             </ul>
             <div class="nav-actions">
@@ -60,139 +63,104 @@
         </nav>
     </header>
 
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
         <div class="container">
             <section class="section">
-                <div class="section-header reveal">
-                    <h1 class="section-title">Research Projects</h1>
-                    <p class="section-subtitle">Ongoing and completed research work in Graph Neural Networks and their applications</p>
+                <div class="section-header">
+                    <h1 class="section-title">Projects</h1>
+                    <p class="section-subtitle">Software, ongoing research, and earlier work on Graph Neural Networks and their applications</p>
                 </div>
-
-                <div class="projects-grid stagger-children">
-                    <div class="card reveal">
-                        <div class="card-header">
+                <section class="project-group">
+                    <h2>Software</h2>
+                    <article class="card software" id="simplicial-sindy">
+                        <div>
                             <h3 class="card-title">simplicial-sindy: Higher-Order Structure Discovery from Time Series</h3>
-                            <p class="card-meta">July 2026 &bull; Dr. Dhananjay Bhaskar</p>
-                            <div class="card-badges">
-                                <span class="status-badge completed">Completed</span>
-                                <a class="status-badge resource" href="https://pypi.org/project/simplicial-sindy/" target="_blank" rel="noopener noreferrer" title="simplicial-sindy on PyPI">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7L12 12l8.7-5"/><path d="M12 22V12"/></svg>
-                                    PyPI
-                                </a>
+                            <p class="authors">July 2026 · Dr. Dhananjay Bhaskar</p>
+                            <p class="card-description">A Python package for recovering simplicial complexes (nodes, edges, and triangles) from multivariate time series. Classical network inference returns only pairwise edges. simplicial-sindy fits a sparse polynomial dynamical model (SINDy) with an ADMM group-lasso under a second-order-cone simplicial hierarchy constraint, so every triangle it finds is guaranteed to come with its three boundary edges. It includes sliding-window analysis and an optional CUDA backend.</p>
+                            <ul class="tags"><li>Higher-Order Interactions</li><li>Simplicial Complexes</li><li>Sparse Regression</li><li>Open Source</li></ul>
+                            <div class="actions">
+                                <a class="action" href="https://pypi.org/project/simplicial-sindy/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/></svg>PyPI</a>
+                                <a class="action" href="https://github.com/UW-Madison-CBML/simplicial-sindy" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
                             </div>
                         </div>
-                        <div class="card-description">
-                            A Python package for recovering simplicial complexes &mdash; nodes, edges, and triangles &mdash; from multivariate time series. Classical network inference returns only pairwise edges; simplicial-sindy fits a sparse polynomial dynamical model (SINDy) with an ADMM group-lasso under a second-order-cone simplicial hierarchy constraint, so the recovered structure is a valid simplicial complex in which every triangle&rsquo;s three boundary edges are guaranteed present. This exposes genuine higher-order (triadic) interactions rather than pairwise correlations alone, with sliding-window analysis and an optional CUDA backend.
-                        </div>
-                        <div class="card-tags">
-                            <span class="tag">Higher-Order Interactions</span>
-                            <span class="tag">Simplicial Complexes</span>
-                            <span class="tag">Sparse Regression</span>
-                            <span class="tag">Open Source</span>
-                        </div>
-                    </div>
+                        <div class="snippets">
+                            <pre><code>pip install simplicial-sindy</code></pre>
+                            <pre><code>import numpy as np
+from simplicial_sindy import (
+    SindyConfig, process_data_in_windows
+)
 
-                    <div class="card reveal">
-                        <div class="card-header">
-                            <h3 class="card-title">Graph Representation Learning for Fast Detector Simulation</h3>
-                            <p class="card-meta">Janurary 2024 - April 2024 • Prof. Shanmuganathan Raman</p>
-                            <div class="card-badges">
-                                <span class="status-badge completed">Completed</span>
-                            </div>
-                        </div>
-                        <div class="card-description">
-                            Quark and gluon jets from high-energy particle collisions produce distinct patterns in jet images, but distinguishing
-them remains a core challenge in particle physics. This project applies machine learning, especially GNNs, VAEs, and GVAEs, to detect patterns that differentiate
-quark- from gluon-origin jets.
-                        </div>
-                        <div class="card-tags">
-                            <span class="tag">Graph Neural Networks</span>
-                            <span class="tag">Graph Variational Auto Encoder</span>
-                            <span class="tag">Particle classification</span>
-                            <span class="tag">Large Hadron Collider</span>
-                        </div>
-                    </div>
+X = np.random.randn(20, 20_000)  # nodes x time
+cfg = SindyConfig(fs=200.0, win_len=3200, stride=1600)
 
-                    <div class="card reveal">
-                        <div class="card-header">
+window = process_data_in_windows(X, cfg)[0]
+window["edges"]      # [(i, j), ...]
+window["triangles"]  # [(i, j, k), ...]</code></pre>
+                        </div>
+                    </article>
+                </section>
+
+                <section class="project-group">
+                    <h2>Ongoing</h2>
+                    <div class="projects-grid">
+                        <article class="card project">
                             <h3 class="card-title">Graph Neural Network for Weather Data Prediction</h3>
-                            <p class="card-meta">February 2023 - Present • Prof. Anirban Dasgupta</p>
-                            <div class="card-badges">
-                                <span class="status-badge active">Active</span>
-                            </div>
-                        </div>
-                        <div class="card-description">
-                            Developing GNN-based models for predicting weather statistics using spatial-temporal graph representations. The project addresses challenges in streaming graph learning, including catastrophic forgetting and memory consumption optimization. We model weather stations as nodes with geographical connections to capture spatial dependencies in weather patterns.
-                        </div>
-                        <div class="card-tags">
-                            <span class="tag">Graph Neural Networks</span>
-                            <span class="tag">Weather Prediction</span>
-                            <span class="tag">Streaming Learning</span>
-                            <span class="tag">Memory Optimization</span>
-                        </div>
-                    </div>
-
-                    <div class="card reveal">
-                        <div class="card-header">
+                            <p class="authors">February 2023 - Present · Prof. Anirban Dasgupta</p>
+                            <p class="card-description">Developing GNN-based models for predicting weather statistics using spatial-temporal graph representations. The project addresses challenges in streaming graph learning, including catastrophic forgetting and memory consumption. We model weather stations as nodes with geographical connections to capture spatial dependencies in weather patterns.</p>
+                            <ul class="tags"><li>Graph Neural Networks</li><li>Weather Prediction</li><li>Streaming Learning</li><li>Memory Optimization</li></ul>
+                        </article>
+                        <article class="card project">
                             <h3 class="card-title">Joint Entity Recognition and Relation Extraction</h3>
-                            <p class="card-meta">September 2021 - Present • Dr. Partha Basuchowdhuri</p>
-                            <div class="card-badges">
-                                <span class="status-badge active">Active</span>
-                            </div>
-                        </div>
-                        <div class="card-description">
-                            Developing GNN-based approaches for simultaneous entity recognition and relation extraction from natural language text. The project aims to construct knowledge graphs by leveraging graph dependencies between words in sentences. Our model uses syntactic and semantic relationships to improve both entity identification and relation classification accuracy.
-                        </div>
-                        <div class="card-tags">
-                            <span class="tag">Natural Language Processing</span>
-                            <span class="tag">Knowledge Graphs</span>
-                            <span class="tag">Entity Recognition</span>
-                            <span class="tag">Relation Extraction</span>
-                        </div>
+                            <p class="authors">September 2021 - Present · Dr. Partha Basuchowdhuri</p>
+                            <p class="card-description">Developing GNN-based approaches for simultaneous entity recognition and relation extraction from natural language text. The project aims to construct knowledge graphs by using the dependencies between words in a sentence. Our model uses syntactic and semantic relationships to improve both entity identification and relation classification.</p>
+                            <ul class="tags"><li>Natural Language Processing</li><li>Knowledge Graphs</li><li>Entity Recognition</li><li>Relation Extraction</li></ul>
+                        </article>
                     </div>
+                </section>
 
-                    <div class="card reveal">
-                        <div class="card-header">
+                <section class="project-group">
+                    <h2>Completed</h2>
+                    <div class="projects-grid">
+                        <article class="card project">
+                            <h3 class="card-title">Graph Representation Learning for Fast Detector Simulation</h3>
+                            <p class="authors">January 2024 - April 2024 · Prof. Shanmuganathan Raman</p>
+                            <p class="card-description">Quark and gluon jets from high-energy particle collisions produce distinct patterns in jet images, but distinguishing them remains a core challenge in particle physics. This project applies machine learning, especially GNNs, VAEs, and GVAEs, to detect patterns that differentiate quark- from gluon-origin jets.</p>
+                            <ul class="tags"><li>Graph Neural Networks</li><li>Graph Variational Autoencoder</li><li>Particle Classification</li><li>Large Hadron Collider</li></ul>
+                            <div class="actions">
+                                <a class="action" href="https://github.com/Roy-Shubhajit/Jet-Detector" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
+                            </div>
+                        </article>
+                        <article class="card project">
                             <h3 class="card-title">Study of Social Networks using GNN</h3>
-                            <p class="card-meta">September 2022 - November 2022 • Prof. Anirban Dasgupta</p>
-                            <div class="card-badges">
-                                <span class="status-badge completed">Completed</span>
+                            <p class="authors">September 2022 - November 2022 · Prof. Anirban Dasgupta</p>
+                            <p class="card-description">Applied Graph Neural Networks to predict social network properties including average node degree, clustering coefficients, and average path lengths. The study analyzed how adding and deleting nodes and edges affects graph structure, and compared GNN predictions with existing theoretical models and baselines.</p>
+                            <ul class="tags"><li>Social Network Analysis</li><li>Graph Properties</li><li>Network Dynamics</li></ul>
+                        </article>
+                        <article class="card project">
+                            <h3 class="card-title">IACS Neural Networks Verification System (INNVerS)</h3>
+                            <p class="authors">March 2021 - August 2021 · Dr. Rajarshi Ray</p>
+                            <p class="card-description">A tool for verifying properties of ReLU neural networks such as Acas-Xu. It uses SCIP to optimize and find bounds with respect to the network, and z3 to check satisfiability. Built with Sarthak Das and Avishek Lahiri at the IACS Computer Science Unit.</p>
+                            <ul class="tags"><li>Neural Network Verification</li><li>Optimization</li><li>SMT Solving</li></ul>
+                            <div class="actions">
+                                <a class="action" href="https://github.com/iacs-csu-2020/INNVerS" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
                             </div>
-                        </div>
-                        <div class="card-description">
-                            Applied Graph Neural Networks to predict various social network properties including average node degree, clustering coefficients, and average path lengths. The study analyzed how node and edge additions/deletions affect graph structure and compared GNN predictions with existing theoretical models and baseline approaches.
-                        </div>
-                        <div class="card-tags">
-                            <span class="tag">Social Network Analysis</span>
-                            <span class="tag">Graph Properties</span>
-                            <span class="tag">Network Dynamics</span>
-                            <span class="tag">Comparative Analysis</span>
-                        </div>
+                        </article>
+                        <article class="card project">
+                            <h3 class="card-title">MedEx: Pharmacy Database Software</h3>
+                            <p class="authors">June 2021 - July 2021 · Prof. Paramartha Dutta</p>
+                            <p class="card-description">Wrote the SRS and the prototype code for managing transactions in an online pharmaceutical database. Customers of the wholesaler can open an account, pay digitally or on credit, and see their transaction history. Built with Sarthak Das and Avishek Lahiri at the IACS Computer Science Unit.</p>
+                            <ul class="tags"><li>Database Management</li><li>Software Development</li><li>Transaction Systems</li></ul>
+                            <div class="actions">
+                                <a class="action" href="https://github.com/iacs-csu-2020/Med-Ex" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
+                            </div>
+                        </article>
                     </div>
+                </section>
 
-                    <div class="card reveal">
-                        <div class="card-header">
-                            <h3 class="card-title">MedEx - Pharmacy Database Software</h3>
-                            <p class="card-meta">June 2021 - July 2021 • Prof. Paramartha Dutta</p>
-                            <div class="card-badges">
-                                <span class="status-badge completed">Completed</span>
-                            </div>
-                        </div>
-                        <div class="card-description">
-                            Developed a comprehensive software solution for online pharmaceutical database management. Implemented SRS documentation and prototype code for transaction management, including features for customer account management, digital transactions, credit payment systems, and transaction history tracking. Collaborated with team members as part of IACS Computer Science Unit project.
-                        </div>
-                        <div class="card-tags">
-                            <span class="tag">Database Management</span>
-                            <span class="tag">Software Development</span>
-                            <span class="tag">Transaction Systems</span>
-                            <span class="tag">Team Collaboration</span>
-                        </div>
-                    </div>
-                </div>
             </section>
         </div>
     </main>
 
-    <script src="script.js?v=13"></script>
+    <script src="script.js?v=14" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

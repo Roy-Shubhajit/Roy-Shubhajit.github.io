@@ -3,43 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Curriculum Vitae - Shubhajit Roy</title>
-    <meta name="description" content="Complete curriculum vitae of Shubhajit Roy, PhD student in Computer Science at IIT Gandhinagar.">
+    <title>CV - Shubhajit Roy</title>
+    <meta name="description" content="Curriculum vitae of Shubhajit Roy, PhD student in Computer Science and Engineering at IIT Gandhinagar.">
+    <link rel="canonical" href="https://roy-shubhajit.github.io/cv.html">
     <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Shubhajit Roy">
-    <meta property="og:title" content="Curriculum Vitae - Shubhajit Roy">
-    <meta property="og:description" content="Complete curriculum vitae of Shubhajit Roy, PhD student in Computer Science at IIT Gandhinagar.">
+    <meta property="og:title" content="CV - Shubhajit Roy">
+    <meta property="og:description" content="Curriculum vitae of Shubhajit Roy, PhD student in Computer Science and Engineering at IIT Gandhinagar.">
     <meta property="og:url" content="https://roy-shubhajit.github.io/cv.html">
-    <meta property="og:image" content="https://roy-shubhajit.github.io/images/profile-photo.jpg">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://roy-shubhajit.github.io/images/social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Shubhajit Roy, PhD student working on Graph Neural Networks at IIT Gandhinagar">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@RoyShubhajit">
 
-    <link rel="icon" href='data:image/svg+xml,<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><line x1="150" y1="90" x2="260" y2="140" stroke="black" stroke-width="10"/><line x1="150" y1="90" x2="80" y2="290" stroke="black" stroke-width="10"/><line x1="260" y1="140" x2="430" y2="120" stroke="black" stroke-width="10"/><line x1="260" y1="140" x2="220" y2="250" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="80" y2="290" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="430" y2="120" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="380" y2="420" stroke="black" stroke-width="10"/><line x1="80" y1="290" x2="380" y2="420" stroke="black" stroke-width="10"/><line x1="430" y1="120" x2="380" y2="420" stroke="black" stroke-width="10"/><circle cx="150" cy="90" r="50" fill="%237bc5c5" stroke="black" stroke-width="10"/><circle cx="260" cy="140" r="50" fill="%23f8cd4e" stroke="black" stroke-width="10"/><circle cx="220" cy="250" r="50" fill="%23f8cd4e" stroke="black" stroke-width="10"/><circle cx="80" cy="290" r="50" fill="%237bc5c5" stroke="black" stroke-width="10"/><circle cx="430" cy="120" r="50" fill="%23ed7d7d" stroke="black" stroke-width="10"/><circle cx="380" cy="420" r="50" fill="%23ed7d7d" stroke="black" stroke-width="10"/></svg>'>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-    <!-- Theme Detection Script - Prevents FOUC/Flash -->
+    <!-- Applies the saved or system theme before first paint, so pages never flash -->
     <script>
     document.documentElement.classList.add('js');
     (function() {
-        const storedTheme = localStorage.getItem('theme');
-        const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const shouldUseDark = storedTheme === 'dark' || (!storedTheme && systemPrefersDark);
-
-        if (shouldUseDark) {
+        let theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme === 'dark' || (!theme && systemDark)) {
             document.documentElement.classList.add('dark-mode');
         }
     })();
     </script>
 
-    <link rel="stylesheet" href="style.css?v=12">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="header">
-        <nav class="nav">
+        <nav class="nav" aria-label="Main">
             <div class="logo">
                 <a href="index.html">Shubhajit Roy</a>
             </div>
@@ -48,8 +51,8 @@
                 <li><a href="publications.html">Publications</a></li>
                 <li><a href="projects.html">Projects</a></li>
                 <li><a href="roles.html">Roles</a></li>
-                <li><a href="blogs.html">Blogs</a></li>
-                <li><a href="cv.html" class="active">CV</a></li>
+                <li><a href="photos.html">Photos</a></li>
+                <li><a href="cv.html" class="active" aria-current="page">CV</a></li>
             </ul>
             <div class="nav-actions">
                 <button id="themeToggle" type="button" title="Toggle theme" aria-label="Toggle theme">
@@ -60,308 +63,296 @@
         </nav>
     </header>
 
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
         <div class="container">
             <section class="section">
-                <div class="section-header reveal">
+                <div class="section-header">
                     <h1 class="section-title">Curriculum Vitae</h1>
-                    <p class="section-subtitle">Complete academic and professional background</p>
-                    <div style="margin-top: 1rem;">
-                        <!--<a href="#" class="btn btn--primary">📋 Download PDF</a>-->
-                        <a href="CV.pdf" download="ShubhajitRoy_CV.pdf" class="btn btn--primary">
-                            📋 Download CV
-                          </a>
+                    <p class="section-subtitle">Education, publications, awards, and events. Teaching, reviewing, and talks are under <a href="roles.html">Roles</a>, and software is under <a href="projects.html">Projects</a>.</p>
+                    <div class="hero-buttons">
+                        <a href="CV.pdf" download="ShubhajitRoy_CV.pdf" class="btn btn--primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>Download PDF</a>
+                        <a href="CV.pdf" target="_blank" rel="noopener" class="btn btn--secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>Open PDF</a>
                     </div>
                 </div>
-
-                <!-- Education Section -->
-                <div class="cv-section reveal">
-                    <h3>Education</h3>
-
-                    <div class="cv-item">
-                        <div class="cv-item-header">
-                            <img class="cv-logo" src="images/logos/iitgn.svg" alt="IIT Gandhinagar logo" loading="lazy">
-                            <div class="cv-item-heading">
-                                <h4>Ph.D in Computer Science and Engineering</h4>
-                                <div class="cv-meta">
-                                    <div class="institution">Indian Institute of Technology Gandhinagar</div>
-                                    <div class="date">July 2022 - Present</div>
+                <div class="doc">
+                    <nav class="toc" aria-label="On this page">
+                        <ul>
+                            <li><a href="#education">Education</a></li>
+                            <li><a href="#experience">Experience</a></li>
+                            <li><a href="#publications">Publications</a></li>
+                            <li><a href="#awards">Awards</a></li>
+                            <li><a href="#coursework">Coursework</a></li>
+                            <li><a href="#events">Events attended</a></li>
+                            <li><a href="#certifications">Certifications</a></li>
+                            <li><a href="#skills">Skills</a></li>
+                        </ul>
+                    </nav>
+                    <div class="doc-body">
+                        <section class="doc-section" id="education">
+                        <h2>Education</h2>
+                        <ol class="entries">
+                            <li class="entry has-logo">
+                                <img class="cv-logo" src="images/logos/iitgn.svg" alt="" width="56" height="56" loading="lazy">
+                                <div class="entry-main">
+                                    <h3>Ph.D in Computer Science and Engineering</h3>
+                                    <p class="entry-org">Indian Institute of Technology Gandhinagar</p>
+                                    <div class="entry-text">CPI: 9.14<br>Research focus: Graph Neural Networks, expressivity, inference optimization<br>Advisor: Prof. Anirban Dasgupta</div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="description">
-                            <strong>CPI:</strong> 9.14<br>
-                            <strong>Research Focus:</strong> Graph Neural Networks, Expressivity, Inference Optimization<br>
-                            <strong>Advisor:</strong> Prof. Anirban Dasgupta
-                        </div>
-                    </div>
-
-                    <div class="cv-item">
-                        <div class="cv-item-header">
-                            <img class="cv-logo" src="images/logos/iacs.svg" alt="IACS logo" loading="lazy">
-                            <div class="cv-item-heading">
-                                <h4>M.Sc in Mathematics and Computing with Major in Computer Science</h4>
-                                <div class="cv-meta">
-                                    <div class="institution">Indian Association for the Cultivation of Science</div>
-                                    <div class="date">October 2020 - July 2022</div>
+                                <p class="entry-date">July 2022 - Present</p>
+                            </li>
+                            <li class="entry has-logo">
+                                <img class="cv-logo" src="images/logos/iacs.svg" alt="" width="56" height="56" loading="lazy">
+                                <div class="entry-main">
+                                    <h3>M.Sc in Mathematics and Computing with Major in Computer Science</h3>
+                                    <p class="entry-org">Indian Association for the Cultivation of Science</p>
+                                    <div class="entry-text">CGPA: 8.42<br>Research focus: GNNs for entity recognition and relation extraction<br>Advisor: Prof. Partha Basuchowdhuri</div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="description">
-                            <strong>CGPA:</strong> 8.42<br>
-                            <strong>Research Focus:</strong> Use GNNs for Entity Recognition and Relation Extraction<br>
-                            <strong>Advisor:</strong> Prof. Partha Basuchowdhuri
-                        </div>
-                    </div>
-
-                    <div class="cv-item">
-                        <div class="cv-item-header">
-                            <img class="cv-logo" src="images/logos/presidency.svg" alt="Presidency University logo" loading="lazy">
-                            <div class="cv-item-heading">
-                                <h4>B.Sc in Mathematics</h4>
-                                <div class="cv-meta">
-                                    <div class="institution">Presidency University</div>
-                                    <div class="date">June 2017 - August 2020</div>
+                                <p class="entry-date">October 2020 - July 2022</p>
+                            </li>
+                            <li class="entry has-logo">
+                                <img class="cv-logo" src="images/logos/presidency.svg" alt="" width="56" height="56" loading="lazy">
+                                <div class="entry-main">
+                                    <h3>B.Sc in Mathematics</h3>
+                                    <p class="entry-org">Presidency University</p>
+                                    <div class="entry-text">CGPA: 6.95</div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="description">
-                            <strong>CGPA:</strong> 6.95<br>
-                        </div>
-                    </div>
-                </div>
+                                <p class="entry-date">June 2017 - August 2020</p>
+                            </li>
+                        </ol>
+                        </section>
 
-                <!-- Experience Section -->
-                <div class="cv-section reveal">
-                    <h3>Experience</h3>
-
-                    <div class="cv-item">
-                        <div class="cv-item-header">
-                            <img class="cv-logo" src="images/logos/ibm.svg" alt="IBM logo" loading="lazy">
-                            <div class="cv-item-heading">
-                                <h4>Research Intern - Platforms in AI</h4>
-                                <div class="cv-meta">
-                                    <div class="institution">IBM Research - Bangalore, India</div>
-                                    <div class="date">May 2026 - August 2026</div>
+                        <section class="doc-section" id="experience">
+                        <h2>Experience</h2>
+                        <ol class="entries">
+                            <li class="entry has-logo">
+                                <img class="cv-logo" src="images/logos/ibm.svg" alt="" width="56" height="56" loading="lazy">
+                                <div class="entry-main">
+                                    <h3>Research Intern - Platforms in AI</h3>
+                                    <p class="entry-org">IBM Research - Bangalore, India</p>
+                                    <div class="entry-text">Worked on research and development of AI platforms, focusing on scalability and optimization of machine learning systems for enterprise applications.</div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="description">
-                            Worked on research and development of AI platforms, focusing on scalability and optimization of machine learning systems for enterprise applications.
-                        </div>
-                    </div>
-                </div>
+                                <p class="entry-date">May 2026 - August 2026</p>
+                            </li>
+                        </ol>
+                        </section>
 
-                <!-- Awards and Achievements -->
-                <div class="cv-section reveal">
-                    <h3>Awards and Achievements</h3>
+                        <section class="doc-section" id="publications">
+                        <h2>Publications</h2>
+                        <ol class="entries">
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3><a href="publications.html#t-snn">T-SNN: Temporal Simplicial Neural Network for EEG Decoding</a></h3>
+                                    <p class="entry-org">Nikita Malik*, <strong>Shubhajit Roy</strong>*, Mohit Kataria*, Isuru Herath, Suraj Yadav, Inés García-Redondo, Dhananjay Bhaskar</p>
+                                    <div class="entry-text">arXiv preprint</div>
+                                </div>
+                                <p class="entry-date">2026</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3><a href="publications.html#sist-gnn">SiST-GNN: Simultaneous Spatial-Temporal Message Passing for Dynamic Graph Representation Learning</a></h3>
+                                    <p class="entry-org"><strong>Shubhajit Roy</strong>, Anirban Dasgupta</p>
+                                    <div class="entry-text">arXiv preprint</div>
+                                </div>
+                                <p class="entry-date">2026</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3><a href="publications.html#fit-gnn">FIT-GNN: Faster Inference Time for GNNs that 'FIT' in Memory Using Coarsening</a></h3>
+                                    <p class="entry-org"><strong>Shubhajit Roy</strong>*, Hrriday Ruparel*, Kishan Ved, Anirban Dasgupta</p>
+                                    <div class="entry-text">TMLR, LoG 2026 (TMLR track), AutoML 2026 (Hot-off-the-Press track)</div>
+                                </div>
+                                <p class="entry-date">2026</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3><a href="publications.html#local-fragments">Local Fragments, Global Gains: Subgraph Counting using Graph Neural Networks</a></h3>
+                                    <p class="entry-org"><strong>Shubhajit Roy</strong>, Shrutimoy Das, Binita Maity, Anant Kumar, Anirban Dasgupta</p>
+                                    <div class="entry-text">DiffCoAlg @ NeurIPS 2025, Web&amp;Graph @ WSDM 2026</div>
+                                </div>
+                                <p class="entry-date">2025</p>
+                            </li>
+                        </ol>
+                        </section>
 
-                    <div class="cv-item">
-                        <h4>Best Poster Award - PhD Research Showcase</h4>
-                        <div class="cv-meta">
-                            <div class="institution">Indian Institute of Technology Gandhinagar</div>
-                        </div>
-                        <div class="description">
-                            Recieved for Best Poster presentation on Scalable Graph Neural Networks
-                        </div>
-                    </div>
+                        <section class="doc-section" id="awards">
+                        <h2>Awards</h2>
+                        <ol class="entries">
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Best Poster Award - PhD Research Showcase</h3>
+                                    <p class="entry-org">Indian Institute of Technology Gandhinagar</p>
+                                    <div class="entry-text">Received for the poster presentation on Scalable Graph Neural Networks</div>
+                                </div>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>UGC-NET 2022 - JRF Qualified</h3>
+                                    <p class="entry-org">National Testing Agency (NTA)</p>
+                                    <div class="entry-text">Qualified for Junior Research Fellowship and Assistant Professor</div>
+                                </div>
+                                <p class="entry-date">November 2022</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Hacktoberfest 2022 and 2021</h3>
+                                    <p class="entry-org">GitHub and DigitalOcean</p>
+                                    <div class="entry-text">Completed by contributing to open source projects on GitHub</div>
+                                </div>
+                                <p class="entry-date">October 2022, October 2021</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>GATE 2022</h3>
+                                    <p class="entry-org">Indian Institute of Technology Kharagpur</p>
+                                    <div class="entry-text">Qualified in the Graduate Aptitude Test in Engineering</div>
+                                </div>
+                                <p class="entry-date">March 2022</p>
+                            </li>
+                        </ol>
+                        </section>
 
-                    <div class="cv-item">
-                        <h4>UGC-NET 2022 - JRF Qualified</h4>
-                        <div class="cv-meta">
-                            <div class="institution">National Testing Agency (NTA)</div>
-                        </div>
-                        <div class="description">
-                            Qualified for Junior Research Fellowship and Assistant Professor eligibility
-                        </div>
-                    </div>
+                        <section class="doc-section" id="coursework">
+                        <h2>Coursework</h2>
+                        <div class="entries plain-list"><ul><li>Social and Complex Networks</li><li>Machine Learning</li><li>Optimization in ML</li><li>GNN and Transformers</li><li>Understanding Large Language Models</li></ul></div>
+                        </section>
 
-                    <div class="cv-item">
-                        <h4>GATE 2022</h4>
-                        <div class="cv-meta">
-                            <div class="institution">Indian Institute of Technology Kharagpur</div>
-                        </div>
-                        <div class="description">
-                            Successfully cleared Graduate Aptitude Test in Engineering
-                        </div>
-                    </div>
+                        <section class="doc-section" id="events">
+                        <h2>Events attended</h2>
+                        <ol class="entries">
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>ACM IKDD International Conference on Data Science (CODS) 2026</h3>
+                                    <p class="entry-org">Dhirubhai Ambani University, Gandhinagar, India</p>
+                                </div>
+                                <p class="entry-date">December 2026</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Learning on Graphs Conference (LoG) 2026</h3>
+                                    <p class="entry-org">Northeastern University, Boston, USA</p>
+                                </div>
+                                <p class="entry-date">November 2026</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>ACM SIGMOD/PODS 2026</h3>
+                                    <p class="entry-org">Bangalore, India</p>
+                                </div>
+                                <p class="entry-date">May 2026</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>ACM International Conference on Web Search and Data Mining (WSDM) 2026</h3>
+                                    <p class="entry-org">Boise, USA</p>
+                                </div>
+                                <p class="entry-date">February 2026</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Indian Symposium on Machine Learning</h3>
+                                    <p class="entry-org">BITS Pilani Hyderabad Campus</p>
+                                </div>
+                                <p class="entry-date">December 2025</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Frontiers of Graph Algorithms</h3>
+                                    <p class="entry-org">Indian Institute of Science, Bangalore</p>
+                                </div>
+                                <p class="entry-date">December 2025</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Neuroscience, Data Science and Dynamics</h3>
+                                    <p class="entry-org">International Centre for Theoretical Sciences, Bangalore</p>
+                                </div>
+                                <p class="entry-date">April 2025</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Indian Symposium on Machine Learning</h3>
+                                    <p class="entry-org">BITS Pilani Goa Campus</p>
+                                </div>
+                                <p class="entry-date">December 2024</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Pingala Interactions in Computing 2024</h3>
+                                    <p class="entry-org">Infosys Ltd, Mysore</p>
+                                </div>
+                                <p class="entry-date">February 2024</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>CODS-COMAD 2024</h3>
+                                    <p class="entry-org">International Institute of Information Technology Bangalore</p>
+                                </div>
+                                <p class="entry-date">January 2024</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Indian Symposium on Machine Learning</h3>
+                                    <p class="entry-org">Indian Institute of Technology Bombay</p>
+                                </div>
+                                <p class="entry-date">December 2023</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Data Science: Probabilistic and Optimization Methods</h3>
+                                    <p class="entry-org">International Centre for Theoretical Sciences, Bangalore</p>
+                                </div>
+                                <p class="entry-date">July 2023</p>
+                            </li>
+                        </ol>
+                        </section>
 
-                    <div class="cv-item">
-                        <h4>Hacktoberfest 2022 & 2021</h4>
-                        <div class="cv-meta">
-                            <div class="institution">GitHub and Digital Ocean</div>
-                        </div>
-                        <div class="description">
-                            Successfully completed Hacktoberfest by contributing to open source projects on GitHub
-                        </div>
-                    </div>
-                </div>
+                        <section class="doc-section" id="certifications">
+                        <h2>Certifications</h2>
+                        <ol class="entries">
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Certificate in Scientific Writing</h3>
+                                    <p class="entry-org">Indian Institute of Technology Gandhinagar</p>
+                                    <div class="entry-text">Producing clear, accurate, and well-structured scientific documents</div>
+                                </div>
+                                <p class="entry-date">April 2025</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Introduction to IoT</h3>
+                                    <p class="entry-org">Cisco Networking Academy</p>
+                                    <div class="entry-text">Internet of Things concepts and digital transformation technologies</div>
+                                </div>
+                                <p class="entry-date">August 2020</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Elements of AI</h3>
+                                    <p class="entry-org">University of Helsinki</p>
+                                    <div class="entry-text">Introduction to AI fundamentals, machine learning, and neural networks</div>
+                                </div>
+                                <p class="entry-date">June 2020</p>
+                            </li>
+                        </ol>
+                        </section>
 
-                <!-- Relevant Coursework -->
-                <div class="cv-section reveal">
-                    <h3>Relevant Coursework</h3>
+                        <section class="doc-section" id="skills">
+                        <h2>Skills</h2>
+                        <div class="entries facts"><dl>
+                            <div><dt>Programming languages</dt><dd>Python, R, Java, C, C++, SQL, Shell</dd></div>
+                            <div><dt>Machine learning</dt><dd>PyTorch, TensorFlow, PyTorch Geometric, scikit-learn</dd></div>
+                            <div><dt>Data science</dt><dd>NetworkX, Pandas, NumPy, Matplotlib, Seaborn</dd></div>
+                            <div><dt>Tools</dt><dd>Git, Docker, Jupyter, LaTeX</dd></div>
+                            <div><dt>Languages</dt><dd>English, Hindi, Bengali</dd></div>
+                        </dl></div>
+                        </section>
 
-                    <div class="cv-item">
-                        <div class="description">
-                            <ul style="list-style-type: disc; margin-left: 2rem;">
-                                <li>Social and Complex Networks</li>
-                                <li>Machine Learning</li>
-                                <li>Optimization in ML</li>
-                                <li>GNN and Transformers</li>
-                                <li>Understanding Large Language Models</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Events Attended -->
-                <div class="cv-section reveal">
-                    <h3>Events Attended</h3>
-                    <div class="cv-item">
-                        <h4>ACM IKDD International Conference on Data Science (CODS) 2026</h4>
-                        <div class="cv-meta">
-                            <div class="institution">Dhirubhai Ambani University, Gandhinagar, India</div>
-                            <div class="date">December 2026</div>
-                        </div>
-                    </div>
-                    <div class="cv-item">
-                        <h4>Learning on Graphs Conference (LoG) 2026</h4>
-                        <div class="cv-meta">
-                            <div class="institution">Northeastern University, Boston, USA</div>
-                            <div class="date">November 2026</div>
-                        </div>
-                    </div>
-                    <div class="cv-item">
-                        <h4>ACM SIGMOD/PODS 2026</h4>
-                        <div class="cv-meta">
-                            <div class="institution">Bangalore, India</div>
-                            <div class="date">May 2026</div>
-                        </div>
-                    </div>
-                    <div class="cv-item">
-                        <h4>ACM International Conference on Web Search and Data Mining (WSDM) 2026</h4>
-                        <div class="cv-meta">
-                            <div class="institution">Boise, USA</div>
-                            <div class="date">February 2026</div>
-                        </div>
-                    </div>
-                    <div class="cv-item">
-                        <h4>Indian Symposium on Machine Learning</h4>
-                        <div class="cv-meta">
-                            <div class="institution">BITS Pilani Hyderbad Campus</div>
-                            <div class="date">December 2025</div>
-                        </div>
-                    </div>
-                    <div class="cv-item">
-                        <h4>Frontiers of Graph Algorithms</h4>
-                        <div class="cv-meta">
-                            <div class="institution">Indian Institute of Science, Bangalore</div>
-                            <div class="date">December 2025</div>
-                        </div>
-                    </div>
-                    <div class="cv-item">
-                        <h4>Neuroscience, Data Science and Dynamics</h4>
-                        <div class="cv-meta">
-                            <div class="institution">International Center of Theoretical Sciences, Bangalore</div>
-                            <div class="date">April 2025</div>
-                        </div>
-                    </div>
-
-                    <div class="cv-item">
-                        <h4>Indian Symposium on Machine Learning</h4>
-                        <div class="cv-meta">
-                            <div class="institution">BITS Pilani Goa Campus</div>
-                            <div class="date">December 2024</div>
-                        </div>
-                    </div>
-
-                    <div class="cv-item">
-                        <h4>Pingala Interactions in Computing 2024</h4>
-                        <div class="cv-meta">
-                            <div class="institution">Infosys Ltd Mysore</div>
-                            <div class="date">February 2024</div>
-                        </div>
-                    </div>
-
-                    <div class="cv-item">
-                        <h4>CODS-COMAD 2024</h4>
-                        <div class="cv-meta">
-                            <div class="institution">International Institute of Information Technology Bangalore</div>
-                            <div class="date">January 2024</div>
-                        </div>
-                    </div>
-
-                    <div class="cv-item">
-                        <h4>Indian Symposium on Machine Learning</h4>
-                        <div class="cv-meta">
-                            <div class="institution">Indian institute of Technology Bombay</div>
-                            <div class="date">December 2023</div>
-                        </div>
-                    </div>
-
-                    <div class="cv-item">
-                        <h4>Data Science: Probabilistic and Optimization Methods</h4>
-                        <div class="cv-meta">
-                            <div class="institution">International Center of Theoretical Sciences, Bangalore</div>
-                            <div class="date">July 2023</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Certifications -->
-                <div class="cv-section reveal">
-                    <h3>Certifications</h3>
-                    <div class="cv-item">
-                        <h4>Certificate in Scientific Writing</h4>
-                        <div class="cv-meta">
-                            <div class="institution">Indian Institute of Technology Gandhinagar</div>
-                            <div class="date">April 2025</div>
-                        </div>
-                        <div class="description">
-                            The Certificate in Scientific Writing validates proficiency in producing clear, accurate, and well-structured scientific documents for effective academic and professional communication.
-                        </div>
-                    </div>
-
-                    <div class="cv-item">
-                        <h4>Elements of AI</h4>
-                        <div class="cv-meta">
-                            <div class="institution">University of Helsinki</div>
-                            <div class="date">June 2020</div>
-                        </div>
-                        <div class="description">
-                            Introduction to AI fundamentals, machine learning, and neural networks
-                        </div>
-                    </div>
-
-                    <div class="cv-item">
-                        <h4>Introduction to IoT</h4>
-                        <div class="cv-meta">
-                            <div class="institution">Cisco Networking Academy</div>
-                            <div class="date">August 2020</div>
-                        </div>
-                        <div class="description">
-                            Internet of Things concepts and digital transformation technologies
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Technical Skills -->
-                <div class="cv-section reveal">
-                    <h3>Technical Skills</h3>
-
-                    <div class="cv-item">
-                        <div class="description">
-                            <strong>Programming Languages:</strong> Python, R, Java, C++<br>
-                            <strong>Machine Learning:</strong> PyTorch, TensorFlow, PyTorch Geometric, scikit-learn<br>
-                            <strong>Data Science:</strong> Networkx, Pandas, NumPy, Matplotlib, Seaborn<br>
-                            <strong>Tools:</strong> Git, Docker, Jupyter, LaTeX<br>
-                        </div>
                     </div>
                 </div>
             </section>
         </div>
     </main>
 
-    <script src="script.js?v=13"></script>
+    <script src="script.js?v=14" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

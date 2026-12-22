@@ -5,49 +5,93 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Shubhajit Roy - PhD Student | Graph Neural Networks</title>
     <meta name="description" content="Shubhajit Roy, PhD student at IIT Gandhinagar specializing in Graph Neural Networks, expressivity, inference optimization, and dynamic graph learning.">
+    <link rel="canonical" href="https://roy-shubhajit.github.io/">
     <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Shubhajit Roy">
     <meta property="og:title" content="Shubhajit Roy - PhD Student | Graph Neural Networks">
     <meta property="og:description" content="Shubhajit Roy, PhD student at IIT Gandhinagar specializing in Graph Neural Networks, expressivity, inference optimization, and dynamic graph learning.">
     <meta property="og:url" content="https://roy-shubhajit.github.io/">
-    <meta property="og:image" content="https://roy-shubhajit.github.io/images/profile-photo.jpg">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://roy-shubhajit.github.io/images/social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Shubhajit Roy, PhD student working on Graph Neural Networks at IIT Gandhinagar">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@RoyShubhajit">
 
-    <link rel="icon" href='data:image/svg+xml,<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><line x1="150" y1="90" x2="260" y2="140" stroke="black" stroke-width="10"/><line x1="150" y1="90" x2="80" y2="290" stroke="black" stroke-width="10"/><line x1="260" y1="140" x2="430" y2="120" stroke="black" stroke-width="10"/><line x1="260" y1="140" x2="220" y2="250" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="80" y2="290" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="430" y2="120" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="380" y2="420" stroke="black" stroke-width="10"/><line x1="80" y1="290" x2="380" y2="420" stroke="black" stroke-width="10"/><line x1="430" y1="120" x2="380" y2="420" stroke="black" stroke-width="10"/><circle cx="150" cy="90" r="50" fill="%237bc5c5" stroke="black" stroke-width="10"/><circle cx="260" cy="140" r="50" fill="%23f8cd4e" stroke="black" stroke-width="10"/><circle cx="220" cy="250" r="50" fill="%23f8cd4e" stroke="black" stroke-width="10"/><circle cx="80" cy="290" r="50" fill="%237bc5c5" stroke="black" stroke-width="10"/><circle cx="430" cy="120" r="50" fill="%23ed7d7d" stroke="black" stroke-width="10"/><circle cx="380" cy="420" r="50" fill="%23ed7d7d" stroke="black" stroke-width="10"/></svg>'>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
+    <!-- Applies the saved or system theme before first paint, so pages never flash -->
     <script>
     document.documentElement.classList.add('js');
     (function() {
-        const storedTheme = localStorage.getItem('theme');
-        const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const shouldUseDark = storedTheme === 'dark' || (!storedTheme && systemPrefersDark);
-
-        if (shouldUseDark) {
+        let theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme === 'dark' || (!theme && systemDark)) {
             document.documentElement.classList.add('dark-mode');
         }
     })();
     </script>
 
-    <link rel="stylesheet" href="style.css?v=12">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=14">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://roy-shubhajit.github.io/#person",
+        "name": "Shubhajit Roy",
+        "url": "https://roy-shubhajit.github.io/",
+        "image": "https://roy-shubhajit.github.io/images/profile-photo.jpg",
+        "jobTitle": "PhD Student",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Indian Institute of Technology Gandhinagar"
+        },
+        "alumniOf": [
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Indian Association for the Cultivation of Science"
+          },
+          {
+            "@type": "CollegeOrUniversity",
+            "name": "Presidency University"
+          }
+        ],
+        "knowsAbout": [
+          "Graph Neural Networks",
+          "Graph representation learning",
+          "Weisfeiler-Leman expressivity",
+          "Graph coarsening"
+        ],
+        "sameAs": [
+          "https://scholar.google.com/citations?user=W2WQapAAAAAJ",
+          "https://github.com/Roy-Shubhajit",
+          "https://www.linkedin.com/in/shubhajit-roy-518334139/",
+          "https://x.com/RoyShubhajit"
+        ]
+      }
+    }
+    </script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="header">
-        <nav class="nav">
+        <nav class="nav" aria-label="Main">
             <div class="logo">
                 <a href="index.html">Shubhajit Roy</a>
             </div>
             <ul class="nav-links" id="navLinks">
-                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="index.html" class="active" aria-current="page">Home</a></li>
                 <li><a href="publications.html">Publications</a></li>
                 <li><a href="projects.html">Projects</a></li>
                 <li><a href="roles.html">Roles</a></li>
-                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="photos.html">Photos</a></li>
                 <li><a href="cv.html">CV</a></li>
             </ul>
             <div class="nav-actions">
@@ -59,15 +103,13 @@
         </nav>
     </header>
 
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
         <div class="container">
             <section class="hero">
                 <div class="hero-content">
                     <div class="hero-intro">
                         <div class="profile-photo-container">
-                            <img src="images/profile-photo.jpg" alt="Shubhajit Roy" class="profile-photo" id="profilePhoto" width="400" height="400"
-                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                            <div class="profile-photo-placeholder" style="display: none;">📷</div>
+                            <img src="images/profile-photo.jpg" alt="Shubhajit Roy" class="profile-photo" width="400" height="400" fetchpriority="high">
                         </div>
 
                         <h1 class="hero-title">Shubhajit Roy</h1>
@@ -98,28 +140,30 @@
                         </div>
                     </div>
 
-                    <div class="card about-card reveal">
-                        <h3>About Me</h3>
-                        <p>I am currently pursuing my PhD in Computer Science and Engineering at IIT Gandhinagar, working under the guidance of <a href="https://sites.google.com/site/anirbandasgupta" target="_blank" rel="noopener noreferrer" class="supervisor-link">Prof. Anirban Dasgupta</a>. My research focuses on Graph Neural Networks, particularly addressing challenges in expressivity and inference optimization.</p>
+                    <div class="card about-card">
+                        <h2>About Me</h2>
+                        <p>I am pursuing my PhD in Computer Science and Engineering at IIT Gandhinagar, working under the guidance of <a href="https://sites.google.com/site/anirbandasgupta" target="_blank" rel="noopener noreferrer" class="supervisor-link">Prof. Anirban Dasgupta</a>. I work on making Graph Neural Networks more expressive, beyond the 1-WL limit of standard GNNs, and on faster inference through graph coarsening.</p>
 
-                        <p>During summer 2026, I interned at IBM Research - Bangalore as a Research Intern in the Platforms in AI team, where I worked on scalability and optimization of AI systems.</p>
+                        <p>My recent work also covers graphs that change over time, and higher-order structure such as simplicial complexes built from brain signals. I am interested in applications to weather prediction, social network analysis, and knowledge graph construction.</p>
+
+                        <p>During summer 2026, I was a Research Intern in the Platforms in AI team at IBM Research - Bangalore, where I worked on scalability and optimization of AI systems.</p>
 
                         <p>Prior to my PhD, I completed my M.Sc in Mathematics and Computing with a major in Computer Science from the Indian Association for the Cultivation of Science (IACS), and my B.Sc in Mathematics from Presidency University.</p>
-
-                        <p>My current research involves developing novel approaches to improve GNN expressivity beyond the Weisfeiler-Leman hierarchy and creating efficient inference methods through graph coarsening techniques. I am particularly interested in applications of GNNs to weather prediction, social network analysis, and knowledge graph construction.</p>
                     </div>
                 </div>
+            </section>
 
-                <div class="recent-updates reveal">
-                    <h2>Recent Updates</h2>
-                    <div class="updates-container stagger-children" id="updatesContainer">
-                    </div>
+            <section class="home-section" aria-labelledby="updates-title">
+                <div class="home-heading">
+                    <h2 id="updates-title">Recent updates</h2>
                     <a href="updates.html" class="view-all-link">View all updates <span aria-hidden="true">→</span></a>
                 </div>
+                <ol class="timeline-list" id="updatesContainer"></ol>
+                <noscript><p class="footnote">The list of updates needs JavaScript. The <a href="publications.html">publications</a> and <a href="cv.html">CV</a> pages do not.</p></noscript>
             </section>
         </div>
     </main>
 
-    <script src="script.js?v=13"></script>
+    <script src="script.js?v=14" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

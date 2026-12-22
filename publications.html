@@ -5,50 +5,166 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Publications - Shubhajit Roy</title>
     <meta name="description" content="Research publications by Shubhajit Roy on Graph Neural Networks, including work on expressivity and inference optimization.">
+    <link rel="canonical" href="https://roy-shubhajit.github.io/publications.html">
     <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Shubhajit Roy">
     <meta property="og:title" content="Publications - Shubhajit Roy">
     <meta property="og:description" content="Research publications by Shubhajit Roy on Graph Neural Networks, including work on expressivity and inference optimization.">
     <meta property="og:url" content="https://roy-shubhajit.github.io/publications.html">
-    <meta property="og:image" content="https://roy-shubhajit.github.io/images/profile-photo.jpg">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://roy-shubhajit.github.io/images/social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Shubhajit Roy, PhD student working on Graph Neural Networks at IIT Gandhinagar">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@RoyShubhajit">
 
-    <link rel="icon" href='data:image/svg+xml,<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><line x1="150" y1="90" x2="260" y2="140" stroke="black" stroke-width="10"/><line x1="150" y1="90" x2="80" y2="290" stroke="black" stroke-width="10"/><line x1="260" y1="140" x2="430" y2="120" stroke="black" stroke-width="10"/><line x1="260" y1="140" x2="220" y2="250" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="80" y2="290" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="430" y2="120" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="380" y2="420" stroke="black" stroke-width="10"/><line x1="80" y1="290" x2="380" y2="420" stroke="black" stroke-width="10"/><line x1="430" y1="120" x2="380" y2="420" stroke="black" stroke-width="10"/><circle cx="150" cy="90" r="50" fill="%237bc5c5" stroke="black" stroke-width="10"/><circle cx="260" cy="140" r="50" fill="%23f8cd4e" stroke="black" stroke-width="10"/><circle cx="220" cy="250" r="50" fill="%23f8cd4e" stroke="black" stroke-width="10"/><circle cx="80" cy="290" r="50" fill="%237bc5c5" stroke="black" stroke-width="10"/><circle cx="430" cy="120" r="50" fill="%23ed7d7d" stroke="black" stroke-width="10"/><circle cx="380" cy="420" r="50" fill="%23ed7d7d" stroke="black" stroke-width="10"/></svg>'>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-    <!-- Theme Detection Script - Prevents FOUC/Flash -->
+    <!-- Applies the saved or system theme before first paint, so pages never flash -->
     <script>
     document.documentElement.classList.add('js');
     (function() {
-        const storedTheme = localStorage.getItem('theme');
-        const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const shouldUseDark = storedTheme === 'dark' || (!storedTheme && systemPrefersDark);
-
-        if (shouldUseDark) {
+        let theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme === 'dark' || (!theme && systemDark)) {
             document.documentElement.classList.add('dark-mode');
         }
     })();
     </script>
 
-    <link rel="stylesheet" href="style.css?v=12">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=14">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ScholarlyArticle",
+          "headline": "T-SNN: Temporal Simplicial Neural Network for EEG Decoding",
+          "url": "https://arxiv.org/abs/2609.34002",
+          "datePublished": "2026",
+          "author": [
+            {
+              "@type": "Person",
+              "name": "Nikita Malik"
+            },
+            {
+              "@id": "https://roy-shubhajit.github.io/#person"
+            },
+            {
+              "@type": "Person",
+              "name": "Mohit Kataria"
+            },
+            {
+              "@type": "Person",
+              "name": "Isuru Herath"
+            },
+            {
+              "@type": "Person",
+              "name": "Suraj Yadav"
+            },
+            {
+              "@type": "Person",
+              "name": "Inés García-Redondo"
+            },
+            {
+              "@type": "Person",
+              "name": "Dhananjay Bhaskar"
+            }
+          ]
+        },
+        {
+          "@type": "ScholarlyArticle",
+          "headline": "SiST-GNN: Simultaneous Spatial-Temporal Message Passing for Dynamic Graph Representation Learning",
+          "url": "https://arxiv.org/abs/2605.25548",
+          "datePublished": "2026",
+          "author": [
+            {
+              "@id": "https://roy-shubhajit.github.io/#person"
+            },
+            {
+              "@type": "Person",
+              "name": "Anirban Dasgupta"
+            }
+          ]
+        },
+        {
+          "@type": "ScholarlyArticle",
+          "headline": "FIT-GNN: Faster Inference Time for GNNs that 'FIT' in Memory Using Coarsening",
+          "url": "https://openreview.net/forum?id=g7r7y2I7Sz",
+          "datePublished": "2026",
+          "author": [
+            {
+              "@id": "https://roy-shubhajit.github.io/#person"
+            },
+            {
+              "@type": "Person",
+              "name": "Hrriday Ruparel"
+            },
+            {
+              "@type": "Person",
+              "name": "Kishan Ved"
+            },
+            {
+              "@type": "Person",
+              "name": "Anirban Dasgupta"
+            }
+          ]
+        },
+        {
+          "@type": "ScholarlyArticle",
+          "headline": "Local Fragments, Global Gains: Subgraph Counting using Graph Neural Networks",
+          "url": "https://openreview.net/forum?id=O0MtqbAh5C",
+          "datePublished": "2025",
+          "author": [
+            {
+              "@id": "https://roy-shubhajit.github.io/#person"
+            },
+            {
+              "@type": "Person",
+              "name": "Shrutimoy Das"
+            },
+            {
+              "@type": "Person",
+              "name": "Binita Maity"
+            },
+            {
+              "@type": "Person",
+              "name": "Anant Kumar"
+            },
+            {
+              "@type": "Person",
+              "name": "Anirban Dasgupta"
+            }
+          ]
+        },
+        {
+          "@type": "Person",
+          "@id": "https://roy-shubhajit.github.io/#person",
+          "name": "Shubhajit Roy",
+          "url": "https://roy-shubhajit.github.io/"
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="header">
-        <nav class="nav">
+        <nav class="nav" aria-label="Main">
             <div class="logo">
                 <a href="index.html">Shubhajit Roy</a>
             </div>
             <ul class="nav-links" id="navLinks">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="publications.html" class="active">Publications</a></li>
+                <li><a href="publications.html" class="active" aria-current="page">Publications</a></li>
                 <li><a href="projects.html">Projects</a></li>
                 <li><a href="roles.html">Roles</a></li>
-                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="photos.html">Photos</a></li>
                 <li><a href="cv.html">CV</a></li>
             </ul>
             <div class="nav-actions">
@@ -60,141 +176,218 @@
         </nav>
     </header>
 
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
         <div class="container">
             <section class="section">
-                <div class="section-header reveal">
+                <div class="section-header">
                     <h1 class="section-title">Publications</h1>
                     <p class="section-subtitle">Research contributions in Graph Neural Networks, focusing on expressivity, efficiency, and practical applications</p>
                 </div>
-
-                <div class="publications-grid stagger-children">
-                    <div class="card reveal">
-                        <div class="card-header">
-                            <h3 class="card-title"><a href="https://arxiv.org/abs/2609.34002" target="_blank" rel="noopener noreferrer">T-SNN: Temporal Simplicial Neural Network for EEG Decoding</a></h3>
-                            <p class="card-meta">Nikita Malik, Shubhajit Roy, Mohit Kataria, Isuru Herath, Suraj Yadav, In&eacute;s Garc&iacute;a-Redondo, Dhananjay Bhaskar &bull; 2026</p>
-                            <div class="card-badges">
-                                <a class="status-badge completed" href="https://arxiv.org/abs/2609.34002" target="_blank" rel="noopener noreferrer" title="arXiv:2609.34002">ArXiv</a>
-                            </div>
-                        </div>
+                <div class="publications-grid">
+                    <article class="card publication" id="t-snn">
+                        <h2 class="card-title"><a href="https://arxiv.org/abs/2609.34002" target="_blank" rel="noopener noreferrer">T-SNN: Temporal Simplicial Neural Network for EEG Decoding</a></h2>
+                        <p class="authors">Nikita Malik*, <strong>Shubhajit Roy</strong>*, Mohit Kataria*, Isuru Herath, Suraj Yadav, Inés García-Redondo, Dhananjay Bhaskar</p>
+                        <p class="venues"><span>arXiv preprint</span><span class="sep" aria-hidden="true">·</span><span>2026</span></p>
                         <figure class="card-figure">
                             <a href="images/publications/t-snn.png" target="_blank" rel="noopener noreferrer">
-                                <img src="images/publications/t-snn.png" alt="T-SNN pipeline: EEG windows lifted into simplicial complexes, encoded per rank, passed through LSTM and simplicial convolution blocks, and fused with eye-movement features for emotion classification" loading="lazy">
+                                <img src="images/publications/t-snn.png" width="2042" height="642" loading="lazy" alt="T-SNN pipeline: EEG windows lifted into simplicial complexes, encoded per rank, passed through LSTM and simplicial convolution blocks, and fused with eye-movement features for emotion classification">
                             </a>
                             <figcaption>T-SNN overview: EEG windows lifted into evolving simplicial complexes, then fused with eye-movement features</figcaption>
                         </figure>
                         <div class="card-description">
-                            Decoding brain states needs models that capture both how neural activity evolves and how groups of brain regions interact. Existing EEG methods largely treat recordings as multivariate time series or reduce functional connectivity to pairwise graphs, leaving dynamic higher-order interactions unmodelled. T-SNN represents an EEG recording as a sequence of evolving simplicial complexes and combines simplicial convolutions with recurrent updates, so higher-order interactions and their temporal evolution are learned jointly. On the seven-class SEED-VII emotion recognition task it outperforms convolutional, recurrent, graph-based, and Transformer methods in both trial-wise and cross-subject evaluation, and incorporating eye-movement features improves it further &mdash; evidence for the framework&rsquo;s potential in multimodal brain-state decoding.
+                            Decoding brain states needs models that capture both how neural activity evolves and how groups of brain regions interact. Existing EEG methods largely treat recordings as multivariate time series or reduce functional connectivity to pairwise graphs, leaving dynamic higher-order interactions unmodelled. T-SNN represents an EEG recording as a sequence of evolving simplicial complexes and combines simplicial convolutions with recurrent updates, so higher-order interactions and their temporal evolution are learned jointly. On the seven-class SEED-VII emotion recognition task it outperforms convolutional, recurrent, graph-based, and Transformer methods in both trial-wise and cross-subject evaluation, and incorporating eye-movement features improves it further.
                         </div>
-                        <div class="card-tags">
-                            <span class="tag">Simplicial Complexes</span>
-                            <span class="tag">Higher-Order Interactions</span>
-                            <span class="tag">EEG Decoding</span>
-                            <span class="tag">Emotion Recognition</span>
+                        <ul class="tags"><li>Simplicial Complexes</li><li>Higher-Order Interactions</li><li>EEG Decoding</li><li>Emotion Recognition</li></ul>
+                        <div class="actions">
+                            <a class="action" href="https://arxiv.org/abs/2609.34002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>arXiv</a>
+                            <a class="action" href="https://arxiv.org/pdf/2609.34002" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>PDF</a>
                         </div>
-                    </div>
-
-                    <div class="card reveal">
-                        <div class="card-header">
-                            <h3 class="card-title"><a href="https://arxiv.org/abs/2605.25548" target="_blank" rel="noopener noreferrer">SiST-GNN: Simultaneous Spatial-Temporal Message Passing for Dynamic Graph Representation Learning</a></h3>
-                            <p class="card-meta">Shubhajit Roy, Anirban Dasgupta • 2026</p>
-                            <div class="card-badges">
-                                <a class="status-badge completed" href="https://arxiv.org/abs/2605.25548" target="_blank" rel="noopener noreferrer" title="arXiv:2605.25548">ArXiv</a>
+                        <details class="demo" id="demo-t-snn" data-demo="t-snn">
+                            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="13" cy="18" r="2.6"/><path d="m8.6 6.8 6.8-.6M7.3 9.3l4.4 6.4M17 8.5l-3 7"/></svg>Interactive demo</summary>
+                            <div class="ex-panel">
+                            <div class="ex-intro">
+                                <h3>Which emotion is this recording?</h3>
+                                <p>Watch the model decide, then take its triangles away.</p>
                             </div>
-                        </div>
+                            <div class="ex-stage"></div>
+                            <div class="ex-controls"></div>
+                            <div class="ex-readout"></div>
+                            <p class="ex-about">T-SNN links EEG channels whose signals are correlated in a short window, keeps the triangles as well as the pairs, and follows how they change over time to name the emotion. This is a small stand-in classifier with three emotions and invented signals. The paper uses seven emotions and real EEG.</p>
+                            </div>
+                        </details>
+                        <details class="cite">
+                            <summary>BibTeX</summary>
+                            <pre><code>@misc{malik2026tsnn,
+  title         = {T-SNN: Temporal Simplicial Neural Network for EEG Decoding},
+  author        = {Malik, Nikita and Roy, Shubhajit and Kataria, Mohit and Herath, Isuru and Yadav, Suraj and Garc{\'i}a-Redondo, In{\'e}s and Bhaskar, Dhananjay},
+  year          = {2026},
+  eprint        = {2609.34002},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2609.34002}
+}</code></pre>
+                        </details>
+                    </article>
+
+                    <article class="card publication" id="sist-gnn">
+                        <h2 class="card-title"><a href="https://arxiv.org/abs/2605.25548" target="_blank" rel="noopener noreferrer">SiST-GNN: Simultaneous Spatial-Temporal Message Passing for Dynamic Graph Representation Learning</a></h2>
+                        <p class="authors"><strong>Shubhajit Roy</strong>, Anirban Dasgupta</p>
+                        <p class="venues"><span>arXiv preprint</span><span class="sep" aria-hidden="true">·</span><span>2026</span></p>
                         <figure class="card-figure">
                             <a href="images/publications/sist-gnn.svg" target="_blank" rel="noopener noreferrer">
-                                <img src="images/publications/sist-gnn.svg" alt="Three paradigms for snapshot-based dynamic GNNs: temporal-first, spatial-first, and SiST-GNN's simultaneous spatial-temporal message passing" loading="lazy">
+                                <img src="images/publications/sist-gnn.svg" width="476" height="180" loading="lazy" alt="Three paradigms for snapshot-based dynamic GNNs: temporal-first, spatial-first, and SiST-GNN's simultaneous spatial-temporal message passing">
                             </a>
                             <figcaption>Temporal→Spatial and Spatial→Temporal paradigms vs. simultaneous message passing (ours)</figcaption>
                         </figure>
                         <div class="card-description">
-                            Snapshot-based dynamic GNNs are typically <em>temporal-first</em> or <em>spatial-first</em>: the rigid sequencing forces the second stage to consume an already-compressed summary from the first, so the message-passing operator never gets to weigh a neighbour's contribution by that neighbour's past trajectory. SiST-GNN instead fuses both signals inside a single message-passing operation — each node carries a recurrent hidden state summarising its history, which is paired with its current feature vector as two nodes joined by a cross-time edge, and a standard graph convolution over this temporally augmented graph yields the updated representation. Against fourteen link-prediction baselines, SiST-GNN improves on the strongest prior method by 1–18% in the fixed-split setting and leads on five of six datasets in the live-update setting (1–158%); on dynamic node classification it beats the best discrete-time baseline by 7–23% while matching continuous-time methods that consume raw event streams.
+                            Snapshot-based dynamic GNNs are typically <em>temporal-first</em> or <em>spatial-first</em>: the rigid sequencing forces the second stage to consume an already-compressed summary from the first, so the message-passing operator never gets to weigh a neighbour's contribution by that neighbour's past trajectory. SiST-GNN instead fuses both signals inside a single message-passing operation: each node carries a recurrent hidden state summarising its history, which is paired with its current feature vector as two nodes joined by a cross-time edge, and a standard graph convolution over this temporally augmented graph yields the updated representation. Against fourteen link-prediction baselines, SiST-GNN improves on the strongest prior method by 1–18% in the fixed-split setting and is the leading learned method on five of six datasets in the live-update setting (1–158%); on dynamic node classification it beats the best discrete-time baseline by 7–23% while matching continuous-time methods that consume raw event streams.
                         </div>
-                        <div class="card-tags">
-                            <span class="tag">Dynamic Graphs</span>
-                            <span class="tag">Temporal Graph Learning</span>
-                            <span class="tag">Message Passing</span>
-                            <span class="tag">Link Prediction</span>
+                        <ul class="tags"><li>Dynamic Graphs</li><li>Temporal Graph Learning</li><li>Message Passing</li><li>Link Prediction</li></ul>
+                        <div class="actions">
+                            <a class="action" href="https://arxiv.org/abs/2605.25548" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>arXiv</a>
+                            <a class="action" href="https://arxiv.org/pdf/2605.25548" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>PDF</a>
+                            <a class="action" href="https://github.com/Roy-Shubhajit/SiST-GNN" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
                         </div>
-                    </div>
-
-                    <div class="card reveal">
-                        <div class="card-header">
-                            <h3 class="card-title"><a href="https://openreview.net/forum?id=g7r7y2I7Sz" target="_blank" rel="noopener noreferrer">FIT-GNN: Faster Inference Time for GNNs that 'FIT' in Memory Using Coarsening</a></h3>
-                            <p class="card-meta">Shubhajit Roy, Hrriday Ruparel, Kishan Ved, Anirban Dasgupta • 2026</p>
-                            <div class="card-badges">
-                                <a class="status-badge completed" href="https://openreview.net/forum?id=g7r7y2I7Sz" target="_blank" rel="noopener noreferrer" title="TMLR page on OpenReview">TMLR</a>
-                                <span class="status-badge completed" title="TMLR track — Learning on Graphs Conference 2026">LoG 2026 (TMLR Track)</span>
-                                <span class="status-badge completed" title="Hot-off-the-Press track — AutoML Conference 2026">AutoML 2026 (Hot-off-the-Press)</span>
+                        <details class="demo" id="demo-sist-gnn" data-demo="sist-gnn">
+                            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="13" cy="18" r="2.6"/><path d="m8.6 6.8 6.8-.6M7.3 9.3l4.4 6.4M17 8.5l-3 7"/></svg>Interactive demo</summary>
+                            <div class="ex-panel">
+                            <div class="ex-intro">
+                                <h3>What does a node learn from its neighbours?</h3>
+                                <p>Drag any teal bar, or step through time, and see which neighbours x confuses.</p>
                             </div>
-                        </div>
+                            <div class="ex-stage"></div>
+                            <div class="ex-controls"></div>
+                            <div class="ex-readout"></div>
+                            <p class="ex-about">Each neighbour has a feature at every snapshot and a running summary that is updated with it. Earlier dynamic GNNs usually handle neighbours and time one after the other. SiST-GNN sends both in a single step. The summary here is a simple moving average in place of the learned one, and x's own past is left out.</p>
+                            </div>
+                        </details>
+                        <details class="cite">
+                            <summary>BibTeX</summary>
+                            <pre><code>@misc{roy2026sistgnn,
+  title         = {SiST-GNN: Simultaneous Spatial-Temporal Message Passing for Dynamic Graph Representation Learning},
+  author        = {Roy, Shubhajit and Dasgupta, Anirban},
+  year          = {2026},
+  eprint        = {2605.25548},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2605.25548}
+}</code></pre>
+                        </details>
+                    </article>
+
+                    <article class="card publication" id="fit-gnn">
+                        <h2 class="card-title"><a href="https://openreview.net/forum?id=g7r7y2I7Sz" target="_blank" rel="noopener noreferrer">FIT-GNN: Faster Inference Time for GNNs that 'FIT' in Memory Using Coarsening</a></h2>
+                        <p class="authors"><strong>Shubhajit Roy</strong>*, Hrriday Ruparel*, Kishan Ved, Anirban Dasgupta</p>
+                        <p class="venues"><span><a href="https://openreview.net/forum?id=g7r7y2I7Sz" target="_blank" rel="noopener noreferrer">TMLR</a></span><span class="sep" aria-hidden="true">·</span><span>LoG 2026 (TMLR track)</span><span class="sep" aria-hidden="true">·</span><span>AutoML 2026 (Hot-off-the-Press track)</span><span class="sep" aria-hidden="true">·</span><span>2026</span></p>
                         <figure class="card-figure">
                             <a href="images/publications/fit-gnn.svg" target="_blank" rel="noopener noreferrer">
-                                <img src="images/publications/fit-gnn.svg" alt="FIT-GNN pipeline compared with traditional GNN training and inference" loading="lazy">
+                                <img src="images/publications/fit-gnn.svg" width="908" height="436" loading="lazy" alt="FIT-GNN pipeline compared with traditional GNN training and inference">
                             </a>
                             <figcaption>FIT-GNN pipeline vs. traditional GNN training and inference</figcaption>
                         </figure>
                         <div class="card-description">
-                            This paper addresses the computational efficiency challenges in Graph Neural Networks by proposing a novel graph coarsening technique. Our approach significantly reduces inference time and memory while maintaining model performance, making GNNs more practical for real-world applications with large-scale graphs.
+                            Most work on scaling Graph Neural Networks speeds up training and leaves the cost of inference alone. FIT-GNN uses graph coarsening to partition a graph into subgraphs, then trains and predicts on those subgraphs. Two ways of adding back what the cut removes, <em>Extra Nodes</em> and <em>Cluster Nodes</em>, limit the information lost at the borders. The method also extends to graph classification and regression. Across benchmark datasets, single-node inference is orders of magnitude faster than the traditional approach and memory use drops sharply, while accuracy stays competitive with the baselines. That makes inference possible on low-resource devices where the usual methods are impractical.
                         </div>
-                        <div class="card-tags">
-                            <span class="tag">Graph Neural Networks</span>
-                            <span class="tag">Inference Optimization</span>
-                            <span class="tag">Graph Coarsening</span>
-                            <span class="tag">Performance</span>
+                        <ul class="tags"><li>Graph Neural Networks</li><li>Inference Optimization</li><li>Graph Coarsening</li><li>Performance</li></ul>
+                        <div class="actions">
+                            <a class="action" href="https://openreview.net/forum?id=g7r7y2I7Sz" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>OpenReview</a>
+                            <a class="action" href="https://arxiv.org/abs/2410.15001" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>arXiv</a>
+                            <a class="action" href="https://openreview.net/pdf?id=g7r7y2I7Sz" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>PDF</a>
+                            <a class="action" href="https://github.com/Roy-Shubhajit/FIT-GNN" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
                         </div>
-                    </div>
-
-                    <div class="card reveal">
-                        <div class="card-header">
-                            <h3 class="card-title"><a href="https://openreview.net/forum?id=O0MtqbAh5C" target="_blank" rel="noopener noreferrer">Local Fragments, Global Gains: Subgraph Counting using Graph Neural Networks</a></h3>
-                            <p class="card-meta">Shubhajit Roy, Shrutimoy Das, Binita Maity, Anant Kumar, Anirban Dasgupta • 2025</p>
-                            <div class="card-badges">
-                                <a class="status-badge completed" href="https://openreview.net/forum?id=O0MtqbAh5C" target="_blank" rel="noopener noreferrer" title="OpenReview page — DiffCoAlg @ NeurIPS 2025">DiffCoAlg @ NeurIPS 2025</a>
-                                <a class="status-badge completed" href="https://dl.acm.org/doi/abs/10.1145/3779211.3793168" target="_blank" rel="noopener noreferrer" title="ACM Digital Library — Web&amp;Graph @ WSDM 2026">Web&amp;Graph @ WSDM 2026</a>
-                                <a class="status-badge completed" href="https://arxiv.org/abs/2305.19659" target="_blank" rel="noopener noreferrer" title="arXiv:2305.19659">ArXiv</a>
-                                <a class="status-badge resource" href="slides/local_fragments_global_gains.pdf" target="_blank" rel="noopener noreferrer" title="Talk slides (PDF)">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M12 16.5V21"/><path d="M8.5 21h7"/></svg>
-                                    Slides
-                                </a>
+                        <details class="demo" id="demo-fit-gnn" data-demo="fit-gnn">
+                            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="13" cy="18" r="2.6"/><path d="m8.6 6.8 6.8-.6M7.3 9.3l4.4 6.4M17 8.5l-3 7"/></svg>Interactive demo</summary>
+                            <div class="ex-panel">
+                            <div class="ex-intro">
+                                <h3>How much of a graph do you need to answer for one node?</h3>
+                                <p>Pick any node to ask about it.</p>
                             </div>
-                        </div>
+                            <div class="ex-stage"></div>
+                            <div class="ex-controls"></div>
+                            <div class="ex-readout"></div>
+                            <p class="ex-about">Full-graph inference loads every node, even to predict one. FIT-GNN splits the graph into small subgraphs ahead of time and loads only the one that holds your node. Cutting loses the links across the border, so extra nodes are added to stand in for them.</p>
+                            </div>
+                        </details>
+                        <details class="cite">
+                            <summary>BibTeX</summary>
+                            <pre><code>@article{roy2026fitgnn,
+  title   = {{FIT-GNN}: Faster Inference Time for {GNN}s that 'FIT' in Memory Using Coarsening},
+  author  = {Roy, Shubhajit and Ruparel, Hrriday and Ved, Kishan and Dasgupta, Anirban},
+  journal = {Transactions on Machine Learning Research},
+  issn    = {2835-8856},
+  year    = {2026},
+  url     = {https://openreview.net/forum?id=g7r7y2I7Sz}
+}</code></pre>
+                        </details>
+                    </article>
+
+                    <article class="card publication" id="local-fragments">
+                        <h2 class="card-title"><a href="https://openreview.net/forum?id=O0MtqbAh5C" target="_blank" rel="noopener noreferrer">Local Fragments, Global Gains: Subgraph Counting using Graph Neural Networks</a></h2>
+                        <p class="authors"><strong>Shubhajit Roy</strong>, Shrutimoy Das, Binita Maity, Anant Kumar, Anirban Dasgupta</p>
+                        <p class="venues"><span><a href="https://openreview.net/forum?id=O0MtqbAh5C" target="_blank" rel="noopener noreferrer">DiffCoAlg @ NeurIPS 2025</a></span><span class="sep" aria-hidden="true">·</span><span><a href="https://dl.acm.org/doi/abs/10.1145/3779211.3793168" target="_blank" rel="noopener noreferrer">Web&amp;Graph @ WSDM 2026</a></span><span class="sep" aria-hidden="true">·</span><span>2025</span></p>
                         <figure class="card-figure">
                             <a href="images/publications/subgraph-counting.svg" target="_blank" rel="noopener noreferrer">
-                                <img src="images/publications/subgraph-counting.svg" alt="Subgraph counting framework: pattern learning, local count learning, and global count learning" loading="lazy">
+                                <img src="images/publications/subgraph-counting.svg" width="1985" height="639" loading="lazy" alt="Subgraph counting framework: pattern learning, local count learning, and global count learning">
                             </a>
                             <figcaption>Framework overview: pattern learning, local count learning, global count learning</figcaption>
                         </figure>
                         <div class="card-description">
-                            We propose a novel approach to enhance the expressivity of Graph Neural Networks beyond the traditional Weisfeiler-Leman hierarchy limitations. Our localization-based method improves the ability of GNNs to distinguish between different graph structures while maintaining computational efficiency.
+                            Counting small patterns such as triangles and cliques is a basic way to describe a graph, and standard GNNs cannot do it. This paper runs the Weisfeiler-Leman (WL) test inside neighbourhoods instead of over the whole graph. The resulting <em>Local k-WL</em> is provably more expressive than k-WL and at most as expressive as (k+1)-WL, and two variants, Layer k-WL and Recursive k-WL, cut its time and memory further. A fragmentation technique then breaks complex patterns into simpler ones, which gives exact counts of every induced subgraph with up to four nodes using only 1-WL. These ideas come together in a three-stage differentiable model that learns to count larger motifs from smaller ones.
                         </div>
-                        <div class="card-tags">
-                            <span class="tag">Graph Neural Networks</span>
-                            <span class="tag">Expressivity</span>
-                            <span class="tag">Weisfeiler-Leman</span>
-                            <span class="tag">Localization</span>
+                        <ul class="tags"><li>Graph Neural Networks</li><li>Expressivity</li><li>Weisfeiler-Leman</li><li>Localization</li></ul>
+                        <div class="actions">
+                            <a class="action" href="https://dl.acm.org/doi/abs/10.1145/3779211.3793168" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>ACM</a>
+                            <a class="action" href="https://arxiv.org/abs/2305.19659" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>arXiv</a>
+                            <a class="action" href="https://arxiv.org/pdf/2305.19659" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7.5 11 4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>PDF</a>
+                            <a class="action" href="https://github.com/Roy-Shubhajit/InSig-GNN" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Code</a>
+                            <a class="action" href="slides/local_fragments_global_gains.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M12 16.5V21M8.5 21h7"/></svg>Slides</a>
+                            <a class="action" href="slides/local_fragments_global_gains.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M12 16.5V21M8.5 21h7"/></svg>Slides</a>
                         </div>
-                    </div>
+                        <details class="demo" id="demo-local-fragments" data-demo="local-fragments">
+                            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="13" cy="18" r="2.6"/><path d="m8.6 6.8 6.8-.6M7.3 9.3l4.4 6.4M17 8.5l-3 7"/></svg>Interactive demo</summary>
+                            <div class="ex-panel">
+                            <div class="ex-intro">
+                                <h3>Two graphs that a standard GNN cannot tell apart</h3>
+                                <p>Refine the colours until they stop changing, then look inside.</p>
+                            </div>
+                            <div class="ex-stage"></div>
+                            <div class="ex-controls"></div>
+                            <div class="ex-readout"></div>
+                            <p class="ex-about">A message-passing GNN is at most as powerful as the 1-WL test, which repaints every node from its neighbours' colours, round after round. Here the colours never separate the two graphs. Counting inside each node's own neighbourhood does.</p>
+                            </div>
+                        </details>
+                        <details class="cite">
+                            <summary>BibTeX</summary>
+                            <pre><code>@inproceedings{roy2026localfragments,
+  title     = {Local Fragments, Global Gains: Subgraph Counting using Graph Neural Networks},
+  author    = {Roy, Shubhajit and Das, Shrutimoy and Maity, Binita and Kumar, Anant and Dasgupta, Anirban},
+  booktitle = {Proceedings of the Nineteenth ACM International Conference on Web Search and Data Mining},
+  series    = {WSDM Companion '26},
+  publisher = {ACM},
+  pages     = {44--47},
+  year      = {2026},
+  doi       = {10.1145/3779211.3793168}
+}</code></pre>
+                        </details>
+                    </article>
                 </div>
+                <p class="footnote">* denotes equal contribution</p>
 
-                <div class="reveal" style="margin-top: 3rem; text-align: center;">
-                    <h2 style="margin-bottom: 1rem;">Research Interests</h2>
-                    <div class="card reveal-scale">
-                        <p>My research focuses on advancing the theoretical understanding and practical applications of Graph Neural Networks. I am particularly interested in:</p>
-                        <ul style="text-align: left; margin: 1rem 0; padding-left: 2rem;">
-                            <li><strong>Expressivity Enhancement</strong>: Developing methods to improve GNN expressivity beyond current theoretical limitations</li>
-                            <li><strong>Inference Optimization</strong>: Creating efficient algorithms for faster GNN inference in large-scale applications</li>
-                            <li><strong>Dynamic Graph Learning</strong>: Unified spatial-temporal message passing for dynamic and temporal graph representation</li>
-                            <li><strong>Streaming Graph Learning</strong>: Addressing challenges in dynamic graph scenarios and catastrophic forgetting</li>
-                            <li><strong>Applications</strong>: Weather prediction, social network analysis, and knowledge graph construction</li>
-                        </ul>
-                    </div>
-                </div>
+                <section class="interests" aria-labelledby="interests-title">
+                    <h2 id="interests-title">Research interests</h2>
+                    <dl>
+                        <div><dt>Expressivity</dt><dd>Methods that take GNNs beyond the 1-WL limit of standard message passing</dd></div>
+                        <div><dt>Inference optimization</dt><dd>Efficient algorithms for faster inference on large graphs</dd></div>
+                        <div><dt>Dynamic graph learning</dt><dd>Unified spatial-temporal message passing for graphs that change over time</dd></div>
+                        <div><dt>Streaming graph learning</dt><dd>Learning from graph streams without catastrophic forgetting</dd></div>
+                        <div><dt>Applications</dt><dd>Weather prediction, social network analysis, and knowledge graph construction</dd></div>
+                    </dl>
+                </section>
             </section>
         </div>
     </main>
 
-    <script src="script.js?v=13"></script>
+    <script src="script.js?v=14" onerror="document.documentElement.classList.remove('js')"></script>
+    <script src="explorables.js?v=14" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

@@ -1,2 +1,5 @@
 # macOS
 .DS_Store
+
+# Full-size originals (folder names with a space): large, and they carry GPS
+images/photos/* */

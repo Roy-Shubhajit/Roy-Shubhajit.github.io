@@ -3,43 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Roles & Responsibilities - Shubhajit Roy</title>
-    <meta name="description" content="Academic roles, teaching experience, and service contributions by Shubhajit Roy.">
+    <title>Roles &amp; Responsibilities - Shubhajit Roy</title>
+    <meta name="description" content="Teaching, peer review, talks, and academic service by Shubhajit Roy.">
+    <link rel="canonical" href="https://roy-shubhajit.github.io/roles.html">
     <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Shubhajit Roy">
     <meta property="og:title" content="Roles &amp; Responsibilities - Shubhajit Roy">
-    <meta property="og:description" content="Academic roles, teaching experience, and service contributions by Shubhajit Roy.">
+    <meta property="og:description" content="Teaching, peer review, talks, and academic service by Shubhajit Roy.">
     <meta property="og:url" content="https://roy-shubhajit.github.io/roles.html">
-    <meta property="og:image" content="https://roy-shubhajit.github.io/images/profile-photo.jpg">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://roy-shubhajit.github.io/images/social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Shubhajit Roy, PhD student working on Graph Neural Networks at IIT Gandhinagar">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@RoyShubhajit">
 
-    <link rel="icon" href='data:image/svg+xml,<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><line x1="150" y1="90" x2="260" y2="140" stroke="black" stroke-width="10"/><line x1="150" y1="90" x2="80" y2="290" stroke="black" stroke-width="10"/><line x1="260" y1="140" x2="430" y2="120" stroke="black" stroke-width="10"/><line x1="260" y1="140" x2="220" y2="250" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="80" y2="290" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="430" y2="120" stroke="black" stroke-width="10"/><line x1="220" y1="250" x2="380" y2="420" stroke="black" stroke-width="10"/><line x1="80" y1="290" x2="380" y2="420" stroke="black" stroke-width="10"/><line x1="430" y1="120" x2="380" y2="420" stroke="black" stroke-width="10"/><circle cx="150" cy="90" r="50" fill="%237bc5c5" stroke="black" stroke-width="10"/><circle cx="260" cy="140" r="50" fill="%23f8cd4e" stroke="black" stroke-width="10"/><circle cx="220" cy="250" r="50" fill="%23f8cd4e" stroke="black" stroke-width="10"/><circle cx="80" cy="290" r="50" fill="%237bc5c5" stroke="black" stroke-width="10"/><circle cx="430" cy="120" r="50" fill="%23ed7d7d" stroke="black" stroke-width="10"/><circle cx="380" cy="420" r="50" fill="%23ed7d7d" stroke="black" stroke-width="10"/></svg>'>
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 
-    <!-- Theme Detection Script - Prevents FOUC/Flash -->
+    <!-- Applies the saved or system theme before first paint, so pages never flash -->
     <script>
     document.documentElement.classList.add('js');
     (function() {
-        const storedTheme = localStorage.getItem('theme');
-        const systemPrefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const shouldUseDark = storedTheme === 'dark' || (!storedTheme && systemPrefersDark);
-
-        if (shouldUseDark) {
+        let theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme === 'dark' || (!theme && systemDark)) {
             document.documentElement.classList.add('dark-mode');
         }
     })();
     </script>
 
-    <link rel="stylesheet" href="style.css?v=12">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="header">
-        <nav class="nav">
+        <nav class="nav" aria-label="Main">
             <div class="logo">
                 <a href="index.html">Shubhajit Roy</a>
             </div>
@@ -47,8 +50,8 @@
                 <li><a href="index.html">Home</a></li>
                 <li><a href="publications.html">Publications</a></li>
                 <li><a href="projects.html">Projects</a></li>
-                <li><a href="roles.html" class="active">Roles</a></li>
-                <li><a href="blogs.html">Blogs</a></li>
+                <li><a href="roles.html" class="active" aria-current="page">Roles</a></li>
+                <li><a href="photos.html">Photos</a></li>
                 <li><a href="cv.html">CV</a></li>
             </ul>
             <div class="nav-actions">
@@ -60,293 +63,200 @@
         </nav>
     </header>
 
-    <main class="main">
+    <main class="main" id="main" tabindex="-1">
         <div class="container">
             <section class="section">
-                <div class="section-header reveal">
-                    <h1 class="section-title">Roles & Responsibilities</h1>
+                <div class="section-header">
+                    <h1 class="section-title">Roles &amp; Responsibilities</h1>
                     <p class="section-subtitle">Academic service, teaching experience, and professional contributions</p>
                 </div>
+                <div class="doc">
+                    <nav class="toc" aria-label="On this page">
+                        <ul>
+                            <li><a href="#internships">Internships</a></li>
+                            <li><a href="#teaching">Teaching</a></li>
+                            <li><a href="#reviewing">Reviewing</a></li>
+                            <li><a href="#talks">Talks and tutorials</a></li>
+                            <li><a href="#volunteering">Volunteering</a></li>
+                        </ul>
+                    </nav>
+                    <div class="doc-body">
+                        <section class="doc-section" id="internships">
+                        <h2>Internships</h2>
+                        <ol class="entries">
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Research Intern - Platforms in AI</h3>
+                                    <p class="entry-org">IBM Research - Bangalore, India</p>
+                                    <div class="entry-text">Worked on scalability and optimization of machine learning systems.</div>
+                                </div>
+                                <p class="entry-date">May 2026 - August 2026</p>
+                            </li>
+                        </ol>
+                        </section>
 
-                <div class="roles-container">
-                    <!-- Internships Section -->
-                    <div class="role-section">
-                        <h2 class="role-section-title reveal">Internships</h2>
-                        <div class="stagger-children">
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Research Intern - Platforms in AI</h3>
-                                        <p class="role-institution">IBM Research - Bangalore, India</p>
-                                    </div>
-                                    <div class="role-date">May 2026 - August 2026</div>
+                        <section class="doc-section" id="teaching">
+                        <h2>Teaching</h2>
+                        <ol class="entries">
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Teaching Assistant - Scalable Data Science</h3>
+                                    <p class="entry-org">NPTEL course, Indian Institute of Technology Gandhinagar</p>
+                                    <div class="entry-text">Supported instruction and student learning on scalable algorithms and big data processing.</div>
                                 </div>
-                                <div class="role-description">
-                                    Internship focused on research and development of AI platforms, working on scalability and optimization of machine learning systems.
+                                <p class="entry-date">July 2025 - November 2025</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Teaching Assistant - Introduction to Data Science</h3>
+                                    <p class="entry-org">Indian Institute of Technology Gandhinagar</p>
+                                    <div class="entry-text">Laboratory sessions, assignment grading, and mentoring in data analysis.</div>
                                 </div>
-                            </div>
-                        </div>
-                    </div>
+                                <p class="entry-date">January 2025 - May 2025</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Teaching Assistant - Introduction to Data Science</h3>
+                                    <p class="entry-org">Indian Institute of Technology Gandhinagar</p>
+                                    <div class="entry-text">Laboratory instruction, assignment evaluation, and guidance on fundamental concepts.</div>
+                                </div>
+                                <p class="entry-date">January 2023 - May 2023</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Teaching Assistant - Ordinary and Partial Differential Equations</h3>
+                                    <p class="entry-org">Indian Institute of Technology Gandhinagar</p>
+                                    <div class="entry-text">Assisted instruction on differential equations and their applications in engineering and science.</div>
+                                </div>
+                                <p class="entry-date">August 2022 - November 2022</p>
+                            </li>
+                        </ol>
+                        </section>
 
-                    <!-- Teaching Assistantships Section -->
-                    <div class="role-section">
-                        <h2 class="role-section-title reveal">Teaching Assistantships</h2>
-                        <div class="stagger-children">
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Teaching Assistant - Scalable Data Science</h3>
-                                        <p class="role-institution">Indian Institute of Technology Gandhinagar</p>
-                                    </div>
-                                    <div class="role-date">July 2025 - November 2025</div>
+                        <section class="doc-section" id="reviewing">
+                        <h2>Reviewing</h2>
+                        <ol class="entries">
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Reviewer - WWW 2027</h3>
+                                    <p class="entry-org">The ACM Web Conference</p>
                                 </div>
-                                <div class="role-description">
-                                    Supporting course instruction and student learning as part of NPTEL Course focusing on scalable algorithms and big data processing methods.
+                                <p class="entry-date">December 2026</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Reviewer - ICASSP 2027</h3>
+                                    <p class="entry-org">IEEE International Conference on Acoustics, Speech and Signal Processing</p>
                                 </div>
-                            </div>
+                                <p class="entry-date">November 2026</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Reviewer - LoG 2026</h3>
+                                    <p class="entry-org">Learning on Graphs Conference</p>
+                                </div>
+                                <p class="entry-date">August 2026</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Reviewer - ACM Transactions on Knowledge Discovery from Data</h3>
+                                    <p class="entry-org">Association for Computing Machinery</p>
+                                </div>
+                                <p class="entry-date">June 2026</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Reviewer - Empowering Global South AI @ AAAI 2026</h3>
+                                    <p class="entry-org">Association for the Advancement of Artificial Intelligence</p>
+                                </div>
+                                <p class="entry-date">December 2025</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Reviewer - GCLR @ AAAI 2026</h3>
+                                    <p class="entry-org">Workshop on Graphs and more Complex Structures For Learning and Reasoning</p>
+                                </div>
+                                <p class="entry-date">October 2025</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Reviewer - NeurIPS 2025</h3>
+                                    <p class="entry-org">Neural Information Processing Systems, Main Track and Dataset Track</p>
+                                </div>
+                                <p class="entry-date">July 2025</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Ethics Reviewer - NeurIPS 2025</h3>
+                                    <p class="entry-org">Neural Information Processing Systems</p>
+                                </div>
+                                <p class="entry-date">July 2025</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Ethics Reviewer - NeurIPS 2024</h3>
+                                    <p class="entry-org">Neural Information Processing Systems</p>
+                                </div>
+                                <p class="entry-date">August 2024</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Ethics Reviewer - NeurIPS 2023</h3>
+                                    <p class="entry-org">Neural Information Processing Systems</p>
+                                </div>
+                                <p class="entry-date">July 2023</p>
+                            </li>
+                        </ol>
+                        </section>
 
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Teaching Assistant - Introduction to Data Science</h3>
-                                        <p class="role-institution">Indian Institute of Technology Gandhinagar</p>
-                                    </div>
-                                    <div class="role-date">January 2025 - May 2025</div>
+                        <section class="doc-section" id="talks">
+                        <h2>Talks and tutorials</h2>
+                        <ol class="entries">
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Tutorial - Graph Neural Networks: Hands On</h3>
+                                    <p class="entry-org">ACM Summer School: AI for Social Good, Indian Institute of Technology Gandhinagar</p>
+                                    <div class="entry-text">A hands-on tutorial covering the theory of Graph Neural Networks and how to implement them.</div>
+                                    <div class="actions"><a class="action" href="https://youtu.be/QL3kvLaGbRM" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5.5 3.5-5.5 3.5z"/></svg>Watch</a><a class="action" href="slides/GNN-Tutorial_ACM-India-SS2025.pdf" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M12 16.5V21M8.5 21h7"/></svg>Slides</a></div>
                                 </div>
-                                <div class="role-description">
-                                    Assisting in foundational data science course instruction, including laboratory sessions, assignment grading, and student mentoring in data analysis techniques.
-                                </div>
-                            </div>
+                                <p class="entry-date">June 2025</p>
+                            </li>
+                        </ol>
+                        </section>
 
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Teaching Assistant - Introduction to Data Science</h3>
-                                        <p class="role-institution">Indian Institute of Technology Gandhinagar</p>
-                                    </div>
-                                    <div class="role-date">January 2023 - May 2023</div>
+                        <section class="doc-section" id="volunteering">
+                        <h2>Volunteering</h2>
+                        <ol class="entries">
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Volunteer - FSTTCS 2024</h3>
+                                    <p class="entry-org">Foundations of Software Technology and Theoretical Computer Science, IIT Gandhinagar</p>
                                 </div>
-                                <div class="role-description">
-                                    Supported introductory data science course with laboratory instruction, assignment evaluation, and student guidance in fundamental data science concepts.
+                                <p class="entry-date">December 2024</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Volunteer - Randomized Methods for Approximation and Parameterized Algorithms</h3>
+                                    <p class="entry-org">Indian Institute of Technology Gandhinagar</p>
                                 </div>
-                            </div>
+                                <p class="entry-date">December 2022</p>
+                            </li>
+                            <li class="entry">
+                                <div class="entry-main">
+                                    <h3>Volunteer - Indian Symposium on Machine Learning</h3>
+                                    <p class="entry-org">Indian Institute of Technology Gandhinagar</p>
+                                </div>
+                                <p class="entry-date">December 2022</p>
+                            </li>
+                        </ol>
+                        </section>
 
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Teaching Assistant - Ordinary and Partial Differential Equations</h3>
-                                        <p class="role-institution">Indian Institute of Technology Gandhinagar</p>
-                                    </div>
-                                    <div class="role-date">August 2022 - November 2022</div>
-                                </div>
-                                <div class="role-description">
-                                    Assisted in advanced mathematics course instruction, focusing on differential equations theory and applications in engineering and science.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Reviewer Duties Section -->
-                    <div class="role-section">
-                        <h2 class="role-section-title reveal">Reviewer Duties</h2>
-                        <div class="stagger-children">
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Reviewer - WWW 2027</h3>
-                                        <p class="role-institution">The ACM Web Conference</p>
-                                    </div>
-                                    <div class="role-date">December 2026</div>
-                                </div>
-                                <div class="role-description">
-                                    Served as Reviewer for The ACM Web Conference (WWW) 2027
-                                </div>
-                            </div>
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Reviewer - ICASSP 2027</h3>
-                                        <p class="role-institution">IEEE Signal Processing Society</p>
-                                    </div>
-                                    <div class="role-date">November 2026</div>
-                                </div>
-                                <div class="role-description">
-                                    Served as Reviewer for the IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP) 2027
-                                </div>
-                            </div>
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Reviewer - LoG 2026</h3>
-                                        <p class="role-institution">Learning on Graphs Conference</p>
-                                    </div>
-                                    <div class="role-date">August 2026</div>
-                                </div>
-                                <div class="role-description">
-                                    Served as Reviewer for the Learning on Graphs Conference 2026
-                                </div>
-                            </div>
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Reviewer - ACM Transactions on Knowledge Discovery from Data </h3>
-                                        <p class="role-institution">Association for the Computing Machinery</p>
-                                    </div>
-                                    <div class="role-date">June 2026</div>
-                                </div>
-                                <div class="role-description">
-                                    Served as Reviewer for ACM Transactions on Knowledge Discovery from Data Journal
-                                </div>
-                            </div>
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Reviewer - Empowering Global South AI @ AAAI 2026</h3>
-                                        <p class="role-institution">Association for the Advancement of Artificial Intelligence</p>
-                                    </div>
-                                    <div class="role-date">December 2025</div>
-                                </div>
-                                <div class="role-description">
-                                    Served as Reviewer for Workshop on Empowering Global South AI at AAAI 2026
-                                </div>
-                            </div>
-
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Reviewer - GCLR @ AAAI 2026</h3>
-                                        <p class="role-institution">Association for the Advancement of Artificial Intelligence</p>
-                                    </div>
-                                    <div class="role-date">October 2025</div>
-                                </div>
-                                <div class="role-description">
-                                    Served as Reviewer for Workshop on Graphs and more Complex Structures For Learning and Reasoning 2026 at AAAI 2026
-                                </div>
-                            </div>
-
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Reviewer - NeurIPS 2025</h3>
-                                        <p class="role-institution">Neural Information Processing Systems</p>
-                                    </div>
-                                    <div class="role-date">July 2025</div>
-                                </div>
-                                <div class="role-description">
-                                    Reviewed research papers for technical contribution in machine learning and artificial intelligence.
-                                </div>
-                            </div>
-
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Ethics Reviewer - NeurIPS 2025</h3>
-                                        <p class="role-institution">Neural Information Processing Systems</p>
-                                    </div>
-                                    <div class="role-date">July 2025</div>
-                                </div>
-                                <div class="role-description">
-                                    Conducted ethical review of research submissions, evaluating papers for ethical considerations and responsible AI practices in the machine learning community.
-                                </div>
-                            </div>
-
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Ethics Reviewer - NeurIPS 2024</h3>
-                                        <p class="role-institution">Neural Information Processing Systems</p>
-                                    </div>
-                                    <div class="role-date">August 2024</div>
-                                </div>
-                                <div class="role-description">
-                                    Conducted ethical review of research submissions, evaluating papers for ethical considerations and responsible AI practices in the machine learning community.
-                                </div>
-                            </div>
-
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Ethics Reviewer - NeurIPS 2023</h3>
-                                        <p class="role-institution">Neural Information Processing Systems</p>
-                                    </div>
-                                    <div class="role-date">July 2023</div>
-                                </div>
-                                <div class="role-description">
-                                    Reviewed research papers for ethical implications and responsible research practices in machine learning and artificial intelligence.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Talks & Tutorials Section -->
-                    <div class="role-section">
-                        <h2 class="role-section-title reveal">Talks & Tutorials</h2>
-                        <div class="stagger-children">
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Tutorial - Graph Neural Networks: Hands On</h3>
-                                        <p class="role-institution">Indian Institute of Technology Gandhinagar</p>
-                                    </div>
-                                    <div class="role-footer">
-                                        <div class="role-date">June 2025</div>
-                                        <a href="https://youtu.be/QL3kvLaGbRM" target="_blank" class="role-link-item" title="YouTube">
-                                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                                                <path d="M23.498 6.186a2.974 2.974 0 0 0-2.09-2.103C19.64 3.5 12 3.5 12 3.5s-7.64 0-9.408.583A2.974 2.974 0 0 0 .502 6.186 31.58 31.58 0 0 0 0 12a31.58 31.58 0 0 0 .502 5.814 2.974 2.974 0 0 0 2.09 2.103C4.36 20.5 12 20.5 12 20.5s7.64 0 9.408-.583a2.974 2.974 0 0 0 2.09-2.103A31.58 31.58 0 0 0 24 12a31.58 31.58 0 0 0-.502-5.814zM9.75 15.5v-7l6 3.5-6 3.5z"/>
-                                            </svg>
-                                            <span>Watch Tutorial</span>
-                                        </a>
-                                        <a href="slides/GNN-Tutorial_ACM-India-SS2025.pdf" target="_blank" rel="noopener noreferrer" class="role-link-item" title="Tutorial slides (PDF)">
-                                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M12 16.5V21"/><path d="M8.5 21h7"/>
-                                            </svg>
-                                            <span>Slides</span>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="role-description">
-                                    Conducted hands-on tutorial sessions on Graph Neural Networks, providing practical implementation guidance and theoretical understanding to participants. This tutorial is conducted as a part of ACM Summer School: AI for Social Good.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Volunteer Work Section -->
-                    <div class="role-section">
-                        <h2 class="role-section-title reveal">Volunteer Work</h2>
-                        <div class="stagger-children">
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Volunteer - FSTTCS 2024</h3>
-                                        <p class="role-institution">Indian Institute of Technology Gandhinagar</p>
-                                    </div>
-                                    <div class="role-date">December 2024</div>
-                                </div>
-                                <div class="role-description">
-                                    Volunteered at Foundations of Software Technology and Theoretical Computer Science conference, supporting conference organization and attendee assistance.
-                                </div>
-                            </div>
-
-                            <div class="role-entry reveal">
-                                <div class="role-meta">
-                                    <div>
-                                        <h3 class="role-title">Volunteer - Indian Symposium on Machine Learning</h3>
-                                        <p class="role-institution">Indian Institute of Technology Gandhinagar</p>
-                                    </div>
-                                    <div class="role-date">December 2022</div>
-                                </div>
-                                <div class="role-description">
-                                    Provided volunteer support for machine learning symposium, assisting with event coordination and participant support.
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </section>
         </div>
     </main>
 
-    <script src="script.js?v=13"></script>
+    <script src="script.js?v=14" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

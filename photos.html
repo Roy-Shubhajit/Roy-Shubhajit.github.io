@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Photos | Shubhajit Roy</title>
+    <meta name="description" content="Photos by Shubhajit Roy from conferences and the trips around them.">
+    <link rel="canonical" href="https://roy-shubhajit.github.io/photos.html">
+    <meta name="theme-color" content="#F5F5F7" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Shubhajit Roy">
+    <meta property="og:title" content="Photos | Shubhajit Roy">
+    <meta property="og:description" content="Photos by Shubhajit Roy from conferences and the trips around them.">
+    <meta property="og:url" content="https://roy-shubhajit.github.io/photos.html">
+    <meta property="og:image" content="https://roy-shubhajit.github.io/images/social-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Shubhajit Roy, PhD student working on Graph Neural Networks at IIT Gandhinagar">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@RoyShubhajit">
+
+    <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+    <!-- Applies the saved or system theme before first paint, so pages never flash -->
+    <script>
+    document.documentElement.classList.add('js');
+    (function() {
+        let theme = null;
+        try { theme = localStorage.getItem('theme'); } catch (e) { /* storage blocked */ }
+        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (theme === 'dark' || (!theme && systemDark)) {
+            document.documentElement.classList.add('dark-mode');
+        }
+    })();
+    </script>
+
+    <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=14">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header">
+        <nav class="nav" aria-label="Main">
+            <div class="logo">
+                <a href="index.html">Shubhajit Roy</a>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="roles.html">Roles</a></li>
+                <li><a href="photos.html" class="active" aria-current="page">Photos</a></li>
+                <li><a href="cv.html">CV</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="themeToggle" type="button" title="Toggle theme" aria-label="Toggle theme">
+                    <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                    <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main" id="main" tabindex="-1">
+        <div class="container">
+            <section class="section">
+                <div class="section-header">
+                    <h1 class="section-title">Photos</h1>
+                    <p class="section-subtitle">From conferences, and the trips around them</p>
+                </div>
+                <!-- To add photos, run tools/add-photos.sh (see README.md) and paste the
+                     lines it prints into an album-grid. Empty albums stay hidden. -->
+                <div class="albums">
+                    <p class="albums-empty">The first albums are on their way.</p>
+                    <section class="album" id="cods-2026">
+                        <div class="album-heading"><h2>CODS 2026</h2><p>Gandhinagar, India · December 2026</p></div>
+                        <div class="album-grid">
+                        </div>
+                    </section>
+
+                    <section class="album" id="log-2026">
+                        <div class="album-heading"><h2>LoG 2026</h2><p>Boston, USA · November 2026</p></div>
+                        <div class="album-grid">
+                            <a class="photo" href="images/photos/log-2026/1.jpg"><img src="images/photos/log-2026/1-small.jpg" width="600" height="800" loading="lazy" alt="With the FIT-GNN poster at LoG 2026"></a>
+                            <a class="photo" href="images/photos/log-2026/2.jpg"><img src="images/photos/log-2026/2-small.jpg" width="600" height="800" loading="lazy" alt="Outside the Interdisciplinary Science and Engineering Complex, Northeastern University"></a>
+                            <a class="photo" href="images/photos/log-2026/3.jpg"><img src="images/photos/log-2026/3-small.jpg" width="600" height="800" loading="lazy" alt="At Widener Library, Harvard University"></a>
+                            <a class="photo" href="images/photos/log-2026/4.jpg"><img src="images/photos/log-2026/4-small.jpg" width="800" height="600" loading="lazy" alt="The Boston skyline across the Charles River"></a>
+                        </div>
+                    </section>
+
+                    <section class="album" id="sigmod-2026">
+                        <div class="album-heading"><h2>SIGMOD/PODS 2026</h2><p>Bangalore, India · May 2026</p></div>
+                        <div class="album-grid">
+                        </div>
+                    </section>
+
+                    <section class="album" id="wsdm-2026">
+                        <div class="album-heading"><h2>WSDM 2026</h2><p>Boise, USA · February 2026</p></div>
+                        <div class="album-grid">
+                            <a class="photo" href="images/photos/wsdm-2026/1.jpg"><img src="images/photos/wsdm-2026/1-small.jpg" width="800" height="600" loading="lazy" alt="Presenting Local Fragments, Global Gains at WSDM 2026"></a>
+                        </div>
+                    </section>
+
+                    <section class="album" id="indoml-2025">
+                        <div class="album-heading"><h2>IndoML 2025</h2><p>Hyderabad, India · December 2025</p></div>
+                        <div class="album-grid">
+                        </div>
+                    </section>
+
+                    <section class="album" id="pingala-2024">
+                        <div class="album-heading"><h2>Pingala Interactions in Computing 2024</h2><p>Mysore, India · February 2024</p></div>
+                        <div class="album-grid">
+                            <a class="photo" href="images/photos/pingala-2024/5.jpg"><img src="images/photos/pingala-2024/5-small.jpg" width="800" height="530" loading="lazy" alt="Group photo at Pingala Interactions in Computing 2024"></a>
+                            <a class="photo" href="images/photos/pingala-2024/1.jpg"><img src="images/photos/pingala-2024/1-small.jpg" width="600" height="800" loading="lazy" alt="With Jeffrey Dean on the Infosys campus, Mysore"></a>
+                            <a class="photo" href="images/photos/pingala-2024/2.jpg"><img src="images/photos/pingala-2024/2-small.jpg" width="800" height="800" loading="lazy" alt="With Robert Metcalfe at Pingala Interactions in Computing 2024"></a>
+                            <a class="photo" href="images/photos/pingala-2024/3.jpg"><img src="images/photos/pingala-2024/3-small.jpg" width="600" height="800" loading="lazy" alt="In front of the domed building on the Infosys campus"></a>
+                            <a class="photo" href="images/photos/pingala-2024/4.jpg"><img src="images/photos/pingala-2024/4-small.jpg" width="600" height="800" loading="lazy" alt="With Partha Pratim Talukdar at Pingala Interactions in Computing 2024"></a>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="script.js?v=14" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>
