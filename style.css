@@ -29,6 +29,15 @@
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
   --shadow-md: 0 4px 16px rgba(0,0,0,0.06), 0 2px 6px rgba(0,0,0,0.04);
   --shadow-lg: 0 10px 40px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+  /* Icon colours: what kind of update or link it is */
+  --i-blue: #3B6EC7;
+  --i-red: #C23B36;
+  --i-amber: #A86400;
+  --i-green: #1F7F56;
+  --i-teal: #0D7A86;
+  --i-violet: #7650C4;
+  --i-pink: #B53A7A;
+
   /* Demo colours, taken from the graph in the site icon */
   --g-teal: #7BC5C5;
   --g-yellow: #F8CD4E;
@@ -63,6 +72,13 @@ html.dark-mode {
   --color-border: #262C38;
   --color-glass: rgba(20, 24, 33, 0.78);
   --color-bar-tint: rgba(11, 13, 18, 0.72);
+  --i-blue: #7AA3EC;
+  --i-red: #F08A84;
+  --i-amber: #EDB458;
+  --i-green: #6CC79B;
+  --i-teal: #62C3CC;
+  --i-violet: #B39AEE;
+  --i-pink: #EC8DBB;
   --g-ink: #ECEFF4;
   --g-idle: #3A4252;
   --g-region: #202634;
@@ -531,9 +547,15 @@ html:not(.js) #themeToggle {
   height: 18px;
 }
 
+/* Brand colours; GitHub and X are black, or white in the dark theme */
+.social-link.email { color: var(--i-red); }
+.social-link.scholar { color: #4285F4; }
+.social-link:is(.github, .twitter) { color: var(--color-text); }
+.social-link.linkedin { color: #0A66C2; }
+html.dark-mode .social-link.linkedin { color: #5AA2EE; }
+
 .social-link:hover {
-  color: var(--color-primary);
-  background: var(--color-primary-soft);
+  background: color-mix(in srgb, currentColor 12%, var(--color-surface));
   border-color: transparent;
 }
 
@@ -630,8 +652,8 @@ html:not(.js) #themeToggle {
   gap: 0.4rem;
   padding: 0.38rem 0.8rem;
   border-radius: 9px;
-  background: var(--color-primary-soft);
-  color: var(--color-primary-hover);
+  background: var(--color-background);
+  color: var(--color-text);
   font-size: 0.87rem;
   font-weight: 500;
   line-height: 1.4;
@@ -644,6 +666,16 @@ html:not(.js) #themeToggle {
   height: 1.1em;
   flex-shrink: 0;
 }
+
+/* The icon's colour follows from where the link goes */
+.action svg { color: var(--i-blue); }
+.action[href*="arxiv.org/abs"] svg { color: var(--i-red); }
+.action[href*="/pdf"] svg { color: var(--i-green); }
+.action[href*="github.com"] svg { color: var(--i-violet); }
+.action[href^="slides/"] svg { color: var(--i-amber); }
+.action[href*="youtu"] svg { color: var(--i-red); }
+.action[href*="pypi.org"] svg { color: var(--i-pink); }
+.action:hover svg { color: inherit; }
 
 .action:hover {
   background: var(--color-primary);
@@ -1722,9 +1754,16 @@ html.js .publication .card-description.expanded {
   width: 38px;
   height: 38px;
   border-radius: 11px;
-  background: var(--color-primary-soft);
-  color: var(--color-primary);
+  background: color-mix(in srgb, currentColor 12%, transparent);
+  color: var(--i-blue);
 }
+
+.timeline-icon.is-event { color: var(--i-amber); }
+.timeline-icon.is-service { color: var(--i-green); }
+.timeline-icon.is-teaching { color: var(--i-teal); }
+.timeline-icon.is-experience { color: var(--i-violet); }
+.timeline-icon.is-project { color: var(--i-pink); }
+.timeline-icon.is-award { color: var(--i-red); }
 
 .timeline-icon svg {
   width: 19px;

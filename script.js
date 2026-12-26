@@ -439,7 +439,7 @@ class PortfolioApp {
         const item = document.createElement('li');
         item.innerHTML = `
             <a class="timeline-item" href="${update.link}">
-                <span class="timeline-icon">${this.updateIcon(update.type)}</span>
+                <span class="timeline-icon is-${update.type}">${this.updateIcon(update.type)}</span>
                 <span class="timeline-body">
                     <span class="timeline-title">${update.title}</span>
                     <span class="timeline-description">${update.description}</span>
