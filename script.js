@@ -589,18 +589,41 @@ class PortfolioApp {
             <p aria-live="polite"></p>
         `;
         document.body.appendChild(dialog);
-        const image = dialog.querySelector('img');
+        let image = dialog.querySelector('img');
         const steps = dialog.querySelectorAll('[data-step]');
         let group = [];
         let at = 0;
+        let full;
 
+        const load = link => {
+            const photo = new Image();
+            photo.src = link.href;
+            return photo;
+        };
         const show = index => {
             at = (index + group.length) % group.length;
             const link = group[at];
-            const alt = link.querySelector('img').alt;
+            const small = link.querySelector('img');
+            const alt = small.alt;
             const caption = link.parentElement.querySelector('figcaption');
-            image.src = link.href;
-            image.alt = alt;
+            // A new element each time, because an <img> keeps showing its old
+            // picture until the next one has downloaded. The small copy from
+            // the page stands in until the full photo is ready.
+            const next = new Image();
+            next.alt = alt;
+            next.src = small.currentSrc || small.src;
+            next.style.setProperty('--ratio', small.getAttribute('width') / small.getAttribute('height'));
+            image.replaceWith(next);
+            image = next;
+            // Stop a photo that was skipped before it finished downloading
+            if (full && !full.complete) full.src = '';
+            full = load(link);
+            const { href } = link;
+            full.decode().then(() => {
+                if (image !== next) return;
+                next.src = href;
+                if (group.length > 1) [1, -1].forEach(by => load(group[(at + by + group.length) % group.length]));
+            }).catch(() => {});
             dialog.querySelector('p').textContent = caption ? caption.textContent : alt;
         };
         const step = by => { if (group.length > 1) show(at + by); };

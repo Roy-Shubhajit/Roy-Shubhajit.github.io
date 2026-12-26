@@ -47,7 +47,7 @@ tools/add-photos.sh wsdm-2026 ~/Desktop/boise/*.HEIC
 number on their links in every HTML page, or returning visitors keep the old copy:
 
 ```bash
-sed -i '' 's/?v=16/?v=17/g' *.html
+sed -i '' 's/?v=17/?v=18/g' *.html
 ```
 
 ## Preview locally
@@ -57,3 +57,9 @@ python3 -m http.server 8000
 ```
 
 Then open <http://localhost:8000>.
+
+## Keep `profile-photo.jpeg`
+
+No page here uses it, but another website links to
+https://roy-shubhajit.github.io/profile-photo.jpeg, so deleting or renaming it
+breaks the picture there.

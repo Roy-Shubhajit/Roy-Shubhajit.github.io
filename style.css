@@ -522,7 +522,7 @@ html:not(.js) #themeToggle {
 /* Social Media Links: round icon buttons */
 .social-links {
   display: flex;
-  gap: 0.6rem;
+  gap: min(0.6rem, 2vw);
   justify-content: center;
   flex-wrap: wrap;
   animation: fadeInUp 0.7s var(--ease-out) 0.4s both;
@@ -550,6 +550,7 @@ html:not(.js) #themeToggle {
 /* Brand colours; GitHub and X are black, or white in the dark theme */
 .social-link.email { color: var(--i-red); }
 .social-link.scholar { color: #4285F4; }
+.social-link.orcid { color: #A6CE39; }
 .social-link:is(.github, .twitter) { color: var(--color-text); }
 .social-link.linkedin { color: #0A66C2; }
 html.dark-mode .social-link.linkedin { color: #5AA2EE; }
@@ -1871,10 +1872,10 @@ html.js .publication .card-description.expanded {
 }
 
 .is-photo img {
-  width: auto;
+  /* Set from the photo's shape, so the small copy and the full one match */
+  width: min(100vw - 4rem, (100dvh - 11rem) * var(--ratio), 1600px);
   min-width: 0;
-  max-width: 100%;
-  max-height: calc(100dvh - 11rem);
+  aspect-ratio: var(--ratio);
   margin: 0 auto;
 }
 
