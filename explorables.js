@@ -650,23 +650,53 @@
         ].map(([x, y]) => ({ x: 176 + x * 134, y: 232 + y * 134 }));
         const n = sites.length;
         const WINDOWS = 16;
-        const SAMPLES = 100;
+        const SAMPLES = 200;
 
-        // Invented patterns. Six channels are linked either as a ring or as two
-        // triangles. Both give every channel two partners, so only the triangles
-        // differ, and each emotion closes its triangles at a different time.
-        const emotions = [{ name: 'Happy', peak: 2.5 }, { name: 'Fear', peak: 7.5 }, { name: 'Sad', peak: 12.5 }];
-        const rings = [[0, 2, 3, 5, 6, 1], [7, 8, 10, 11, 16, 12], [9, 14, 13, 17, 18, 15]];
-        const closed = [[[0, 2, 3], [1, 5, 6]], [[7, 8, 12], [10, 11, 16]], [[13, 17, 18], [9, 14, 15]]];
+        // Invented patterns. Each area has six channels, linked either as a ring
+        // or as two triangles. Both give every channel the same number of partners,
+        // so pairs hardly change when the triangles close.
+        const areas = [
+            { name: 'Front', ring: [0, 2, 3, 5, 6, 1], closed: [[0, 2, 3], [1, 5, 6]] },
+            { name: 'Left', ring: [3, 2, 7, 12, 13, 8], closed: [[2, 3, 7], [8, 12, 13]] },
+            { name: 'Right', ring: [5, 6, 11, 16, 15, 10], closed: [[5, 6, 11], [10, 15, 16]] },
+            { name: 'Back', ring: [12, 13, 15, 16, 18, 17], closed: [[12, 13, 17], [15, 16, 18]] }
+        ];
+        const [FRONT, LEFT_SIDE, RIGHT_SIDE, BACK] = [0, 1, 2, 3];
+        const areaOf = channels => {
+            const x = channels.reduce((sum, i) => sum + sites[i].x - 176, 0);
+            const y = channels.reduce((sum, i) => sum + sites[i].y - 232, 0);
+            return Math.abs(y) >= Math.abs(x) ? (y < 0 ? FRONT : BACK) : (x < 0 ? LEFT_SIDE : RIGHT_SIDE);
+        };
+
+        // Every emotion closes the same number of triangles in the same windows.
+        // Only their place and the way they move differ: [area, first, last].
+        // `pair` is a faint habit in the pairs, too weak to settle the question.
+        const emotions = [
+            { name: 'Happy', path: [[FRONT, 1, 6], [BACK, 10, 15]], pair: [4, 9] },
+            { name: 'Fear', path: [[FRONT, 1, 6], [LEFT_SIDE, 10, 12], [RIGHT_SIDE, 13, 15]], pair: [8, 9] },
+            { name: 'Sad', path: [[BACK, 1, 6], [FRONT, 10, 15]], pair: [9, 14] }
+        ];
 
         // A recording is noisy signals per window; pairs come back sorted by the
         // Pearson correlation measured on them
         const record = (emotion, rand) => Array.from({ length: WINDOWS }, (_, w) => {
-            const chance = 0.05 + 0.9 * Math.exp(-((w - emotions[emotion].peak) ** 2) / 9);
-            const links = rings.flatMap((ring, g) => (rand() < chance
-                ? closed[g].flatMap(([a, b, c]) => [[a, b], [b, c], [a, c]])
-                : ring.map((v, i) => [v, ring[(i + 1) % 6]])));
-            const signals = sites.map(() => Array.from({ length: SAMPLES }, () => (rand() - 0.5) * 0.7));
+            const active = emotions[emotion].path.filter(([, from, to]) => w >= from && w <= to).map(([area]) => area);
+            const linked = new Map();
+            const link = (a, b) => linked.set(Math.min(a, b) * n + Math.max(a, b), [a, b]);
+            areas.forEach(({ ring, closed }, area) => {
+                if (rand() < (active.includes(area) ? 0.88 : 0.04)) closed.forEach(([a, b, c]) => { link(a, b); link(b, c); link(a, c); });
+                else ring.forEach((v, i) => link(v, ring[(i + 1) % 6]));
+            });
+            emotions.forEach(({ pair }, e) => { if (rand() < (e === emotion ? 0.45 : 0.2)) link(...pair); });
+            const links = [...linked.values()];
+            // Channels with fewer partners get more noise of their own, which
+            // keeps every link equally strong
+            const partners = new Array(n).fill(0);
+            links.forEach(pair => pair.forEach(v => { partners[v]++; }));
+            const signals = partners.map(count => {
+                const own = Math.sqrt(Math.max(3 - count, 0) + 0.16);
+                return Array.from({ length: SAMPLES }, () => (rand() - 0.5) * own);
+            });
             links.forEach(([a, b]) => {
                 for (let t = 0; t < SAMPLES; t++) {
                     const shared = rand() - 0.5;
@@ -703,15 +733,22 @@
             return { edges, triangles };
         };
 
-        // What the classifier reads in a window: pairs per channel, and with
-        // triangles switched on, the number of triangles
+        // How many pairs or triangles sit in each area of the head
+        const perArea = groups => {
+            const count = new Array(areas.length).fill(0);
+            groups.forEach(channels => { count[areaOf(channels)]++; });
+            return count;
+        };
+
+        // What the classifier reads in a window: partners per channel and, with
+        // triangles switched on, where the triangles are
         const features = ({ edges, triangles }) => {
             const degree = new Array(n).fill(0);
             edges.forEach(({ i, j }) => { degree[i]++; degree[j]++; });
-            return filled ? [...degree, triangles.length] : degree;
+            return filled ? [...degree, ...perArea(triangles)] : degree;
         };
 
-        let keep = 11;
+        let keep = 12;
         let filled = true;
         let at = 0;
         let model;
@@ -719,46 +756,68 @@
         let evidence;
 
         // A small Gaussian classifier: average features per emotion and window,
-        // learned from separate recordings
+        // learned from separate recordings. More recordings, not used for the
+        // averages, then set how far its confidence can be trusted.
         const lessons = random(21);
-        const training = emotions.map((_, e) => Array.from({ length: 14 }, () => record(e, lessons)));
+        const LESSONS = 20;
+        const lesson = () => emotions.map((_, e) => Array.from({ length: LESSONS }, () => record(e, lessons)));
+        const training = lesson();
+        const heldOut = lesson();
+
+        const add = (score, seen, w) => score.map((v, e) => v - seen.reduce((sum, x, f) =>
+            sum + (x - model.means[e][w][f]) ** 2 / (2 * model.spread[f]), 0));
+        const toChances = (score, trust) => {
+            const best = Math.max(...score);
+            const weights = score.map(v => Math.exp((v - best) * trust));
+            const sum = weights.reduce((a, b) => a + b, 0);
+            return weights.map(v => v / sum);
+        };
+
         const train = () => {
             const seen = training.map(list => list.map(windows => windows.map(w => features(lift(w)))));
             const size = seen[0][0][0].length;
             const means = seen.map(list => Array.from({ length: WINDOWS }, (_, w) =>
-                Array.from({ length: size }, (_, f) => list.reduce((sum, rec) => sum + rec[w][f], 0) / list.length)));
+                Array.from({ length: size }, (_, f) => list.reduce((sum, rec) => sum + rec[w][f], 0) / LESSONS)));
             const spread = Array.from({ length: size }, (_, f) => {
                 let total = 0;
                 seen.forEach((list, e) => list.forEach(rec => rec.forEach((v, w) => { total += (v[f] - means[e][w][f]) ** 2; })));
-                return total / (seen.length * 14 * WINDOWS) + 0.05;
+                return total / (seen.length * LESSONS * WINDOWS) + 0.05;
             });
-            // Differences between emotions no larger than chance are dropped
-            // (nearest shrunken centroids), or the model would learn noise
+            // Differences between emotions no larger than chance are shrunk, or
+            // the model would learn noise
             for (let w = 0; w < WINDOWS; w++) {
                 for (let f = 0; f < size; f++) {
                     const middle = means.reduce((sum, m) => sum + m[w][f], 0) / means.length;
-                    const noise = 3 * Math.sqrt(spread[f] / 14);
+                    const noise = 2 * Math.sqrt(spread[f] / LESSONS);
                     means.forEach(m => {
                         const gap = m[w][f] - middle;
                         m[w][f] = middle + Math.sign(gap) * Math.max(Math.abs(gap) - noise, 0);
                     });
                 }
             }
-            model = { means, spread };
+            model = { means, spread, trust: [] };
+
+            // For each window, keep the trust that gives the held-out recordings
+            // the best odds at that point
+            const runs = heldOut.flatMap((list, e) => list.map(windows => {
+                let score = [0, 0, 0];
+                return { e, scores: windows.map((w, i) => (score = add(score, features(lift(w)), i))) };
+            }));
+            for (let w = 0; w < WINDOWS; w++) {
+                let lowest = Infinity;
+                for (let trust = 0.02; trust <= 1; trust *= 1.25) {
+                    const loss = runs.reduce((sum, { e, scores }) => sum - Math.log(toChances(scores[w], trust)[e] + 1e-9), 0);
+                    if (loss < lowest) { lowest = loss; model.trust[w] = trust; }
+                }
+            }
         };
 
         const judge = () => {
             current = recording.windows.map(lift);
-            const score = [0, 0, 0];
+            let score = [0, 0, 0];
             evidence = current.map((complex, w) => {
-                const seen = features(complex);
-                emotions.forEach((_, e) => {
-                    seen.forEach((v, f) => { score[e] -= (v - model.means[e][w][f]) ** 2 / (2 * model.spread[f]); });
-                });
-                const best = Math.max(...score);
-                const weights = score.map(v => Math.exp(v - best));
-                const sum = weights.reduce((a, b) => a + b, 0);
-                return weights.map(v => v / sum);
+                score = add(score, features(complex), w);
+                return toChances(score, model.trust[w]);
             });
         };
 
@@ -784,19 +843,27 @@
             if (filled) triangles.forEach(t => svg('polygon', { points: t.map(i => `${sites[i].x},${sites[i].y}`).join(' '), class: 'ts-triangle' }, net));
             edges.forEach(({ i, j }) => line(sites[i], sites[j], 'ts-edge', net));
 
-            // One bar per window so far
+            // Where they are, window by window: one row per area of the head
             side.replaceChildren();
-            text(LEFT, 56, `${filled ? 'Triangles' : 'Pairs'} per window`, 'ex-label is-start');
-            const counts = current.map(c => (filled ? c.triangles.length : c.edges.length));
-            const top = Math.max(...counts, 6);
-            counts.forEach((count, w) => {
-                const height = w <= at ? Math.max((count / top) * 84, 3) : 3;
-                svg('rect', { x: LEFT + w * 16, y: 164 - height, width: 12, height, rx: 2, class: `ts-bar ${w > at ? '' : filled ? 'is-triangle' : 'is-pair'} ${w === at ? 'is-now' : ''}` }, side);
+            text(LEFT, 44, `${filled ? 'Triangles' : 'Pairs'} by area`, 'ex-label is-start');
+            const places = current.map(c => perArea(filled ? c.triangles : c.edges.map(({ i, j }) => [i, j])));
+            const full = filled ? 2 : Math.max(...places.flat());
+            areas.forEach(({ name }, area) => {
+                const y = 64 + area * 28;
+                text(LEFT, y + 11, name, 'ex-label is-start');
+                places.forEach((count, w) => {
+                    const px = LEFT + 56 + w * 12.5;
+                    svg('rect', { x: px, y, width: 10.5, height: 22, rx: 2, class: 'ts-cell' }, side);
+                    if (w <= at && count[area]) {
+                        svg('rect', { x: px, y, width: 10.5, height: 22, rx: 2, class: `ts-cell ${filled ? 'is-triangle' : 'is-pair'}`, opacity: Math.min(count[area] / full, 1) }, side);
+                    }
+                });
             });
+            svg('rect', { x: LEFT + 54.5 + at * 12.5, y: 61, width: 13.5, height: 112, rx: 4, class: 'ts-now' }, side);
 
             const chances = evidence[at];
             const best = chances.indexOf(Math.max(...chances));
-            const sure = chances[best] >= 0.6;
+            const sure = chances[best] >= 0.7;
             text(LEFT, 222, 'Which emotion?', 'ex-label is-start');
             emotions.forEach(({ name }, e) => {
                 const y = 264 + e * 46;
@@ -808,22 +875,25 @@
 
             const done = at === WINDOWS - 1;
             const truth = emotions[recording.emotion].name;
-            const headline = !sure ? (done ? 'Still cannot decide' : 'Not sure yet') : `${done ? 'Prediction' : 'Leaning towards'}: ${emotions[best].name}`;
+            const guess = emotions[best].name;
+            const headline = sure ? `${done ? 'Prediction' : 'Leaning towards'}: ${guess}`
+                : !done ? 'Not sure yet'
+                    : filled ? 'Still cannot decide' : `Too close to call, ${guess} slightly ahead`;
             const answer = !done ? ''
                 : !sure ? `This recording was ${truth}.`
                     : best === recording.emotion ? `Correct, this recording was ${truth}.` : `Wrong, this recording was ${truth}.`;
-            const reason = filled && done && !sure
-                ? (keep < 11
-                    ? 'The cut-off is so strict that few triangles survive. Let more pairs in.'
-                    : 'The cut-off lets in so many chance pairs that false triangles hide the real ones. Tighten it.')
-                : filled
-                ? 'Triangles close early for Happy, midway for Fear and late for Sad, so the model needs both the groups and their timing.'
-                : 'Every channel has about the same number of partners in all three emotions, so pairs give almost nothing to go on.';
+            const reason = !filled
+                ? 'Pairs hold a faint hint, so one emotion edges ahead, but the three stay close.'
+                : done && !sure
+                    ? (keep < 12
+                        ? 'The cut-off is so strict that few triangles survive. Let more pairs in.'
+                        : 'The cut-off lets in so many chance pairs that false triangles hide the real ones. Tighten it.')
+                    : 'All three emotions have about the same number of triangles. In this example Happy moves from front to back, Fear from front to the sides, and Sad from back to front.';
             readout.innerHTML = `
                 <p class="ex-figure"><strong>${headline}</strong></p>
                 <p>${answer || `After ${at + 1} of ${WINDOWS} windows.`}</p>
                 <p>${reason}</p>`;
-            describe(root, `Window ${at + 1} of ${WINDOWS}: ${edges.length} pairs${filled ? ` and ${triangles.length} triangles` : ''} among ${n} EEG channels. ${emotions.map((m, e) => `${m.name} ${Math.round(chances[e] * 100)}%`).join(', ')}. ${headline}. ${answer}`);
+            describe(root, `Window ${at + 1} of ${WINDOWS}: ${edges.length} pairs${filled ? ` and ${triangles.length} triangles` : ''} among ${n} EEG channels. ${filled ? 'Triangles' : 'Pairs'} by area: ${areas.map(({ name }, a) => `${name} ${places[at][a]}`).join(', ')}. ${emotions.map((m, e) => `${m.name} ${Math.round(chances[e] * 100)}%`).join(', ')}. ${headline}. ${answer}`);
         };
 
         const refresh = () => {

@@ -1,5 +1,11 @@
 # macOS
 .DS_Store
 
-# Full-size originals (folder names with a space): large, and they carry GPS
+# Photos: keep only the numbered copies made by tools/add-photos.sh. Originals
+# are large and may carry GPS.
+images/photos/*/*
+!images/photos/*/[0-9].jpg
+!images/photos/*/[0-9][0-9].jpg
+!images/photos/*/[0-9]-small.jpg
+!images/photos/*/[0-9][0-9]-small.jpg
 images/photos/* */

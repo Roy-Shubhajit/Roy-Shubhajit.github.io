@@ -865,6 +865,21 @@ html:not(.js) .demo {
   height: auto;
 }
 
+/* A caption under the drawing, which the script adds after it */
+.ex-stage:has(.ex-note) {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.ex-note {
+  order: 1;
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .ex-intro {
   display: grid;
   gap: 0.5rem;
@@ -1200,10 +1215,15 @@ html.dark-mode .ex-choice {
   opacity: 0.55;
 }
 
-.ts-bar { fill: var(--g-idle); }
-.ts-bar.is-triangle { fill: var(--g-coral); }
-.ts-bar.is-pair { fill: var(--g-ink); }
-.ts-bar:not(.is-now) { opacity: 0.6; }
+.ts-cell { fill: var(--g-region); }
+.ts-cell.is-triangle { fill: var(--g-coral); }
+.ts-cell.is-pair { fill: var(--g-ink); }
+
+.ts-now {
+  fill: none;
+  stroke: var(--color-text-secondary);
+  stroke-width: 1.5;
+}
 
 .ts-chance { fill: var(--color-text-secondary); }
 .ts-chance.is-best { fill: var(--color-primary); }

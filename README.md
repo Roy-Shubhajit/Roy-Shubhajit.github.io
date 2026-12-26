@@ -47,7 +47,7 @@ tools/add-photos.sh wsdm-2026 ~/Desktop/boise/*.HEIC
 number on their links in every HTML page, or returning visitors keep the old copy:
 
 ```bash
-sed -i '' 's/?v=14/?v=15/g' *.html
+sed -i '' 's/?v=15/?v=16/g' *.html
 ```
 
 ## Preview locally

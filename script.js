@@ -234,6 +234,13 @@ class PortfolioApp {
                 link: "cv.html#events"
             },
             {
+                title: "Spotlight presentation at the LoG New Delhi Meetup",
+                description: "Gave a spotlight presentation at the Learning on Graphs New Delhi Meetup 2026, held at IIT Delhi.",
+                date: "2026-03-28",
+                type: "event",
+                link: "roles.html#talks"
+            },
+            {
                 title: "Attended: WSDM 2026",
                 description: "ACM International Conference on Web Search and Data Mining, Boise, USA",
                 date: "2026-02-26",
